@@ -6,76 +6,127 @@
   <title>NYC Micromobility Compliance — Arrow 10</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #f1f5f9; color: #0f172a; padding: 12px; }
-    .card { max-width: 480px; margin: 0 auto; background: #ffffff; border-radius: 12px; border: 2px solid #0f172a; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-    .header { background: #0f172a; color: #ffffff; padding: 14px 16px; text-align: center; }
-    .header .sub { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #94a3b8; font-weight: 700; }
-    .header h1 { font-size: 20px; margin-top: 4px; letter-spacing: 0.5px; }
-    .badge-bar { background: #dcfce7; color: #166534; text-align: center; padding: 10px; font-weight: 800; font-size: 14px; border-bottom: 1px solid #bbf7d0; }
-    .bike-photo { padding: 16px; text-align: center; background: #ffffff; border-bottom: 1px solid #e2e8f0; }
-    .bike-photo img { max-width: 100%; height: auto; max-height: 210px; object-fit: contain; }
-    .bike-photo .caption { font-size: 12px; color: #475569; margin-top: 6px; font-weight: 600; }
+    body { background: linear-gradient(180deg, #dbeafe 0%, #e2e8f0 100%); color: #0f172a; padding: 12px; min-height: 100vh; }
+    .doc { max-width: 480px; margin: 0 auto; background: #ffffff; border-radius: 14px; border: 2px solid #1e3a8a; overflow: hidden; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18); }
+    .top-strip { background: #09152b; color: #93c5fd; font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 7px 14px; display: flex; justify-content: space-between; border-bottom: 1px solid #1e3a8a; }
+    .header { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #1d4ed8 100%); color: #ffffff; padding: 18px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .header-text .agency { font-size: 10.5px; text-transform: uppercase; letter-spacing: 1px; color: #fde047; font-weight: 800; }
+    .header-text h1 { font-size: 22px; font-weight: 900; margin-top: 3px; }
+    .header-text .sub { font-size: 12px; color: #dbeafe; margin-top: 3px; }
+    .seal { flex-shrink: 0; width: 58px; height: 58px; border-radius: 50%; border: 2.5px solid #34d399; background: rgba(16,185,129,0.3); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #ecfdf5; }
+    .seal .chk { font-size: 20px; font-weight: 900; line-height: 1; color: #6ee7b7; }
+    .seal .txt { font-size: 8px; font-weight: 800; text-transform: uppercase; margin-top: 2px; }
+    .status-bar { background: linear-gradient(90deg, #059669 0%, #10b981 100%); color: #ffffff; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 13px; }
+    .status-pill { background: #064e3b; color: #a7f3d0; font-size: 10.5px; padding: 3px 8px; border-radius: 99px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); background: #eff6ff; border-bottom: 1.5px solid #bfdbfe; }
+    .kpi { padding: 11px 6px; text-align: center; border-right: 1px solid #bfdbfe; }
+    .kpi:last-child { border-right: none; }
+    .kpi .k-lbl { font-size: 9.5px; font-weight: 800; text-transform: uppercase; color: #1e40af; }
+    .kpi .k-val { font-size: 13px; font-weight: 900; color: #0f172a; margin-top: 3px; }
+    .visual-sec { padding: 14px 16px; background: #ffffff; border-bottom: 1px solid #e2e8f0; }
+    .sec-tag { display: inline-block; background: #dbeafe; color: #1e40af; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; padding: 3px 8px; border-radius: 4px; margin-bottom: 8px; }
+    .diagram-card { background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%); border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px 8px 8px; text-align: center; }
+    .legend { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-size: 10.5px; font-weight: 700; }
+    .pill-1 { background: #dbeafe; color: #1e40af; padding: 3px 8px; border-radius: 99px; border: 1px solid #93c5fd; }
+    .pill-2 { background: #d1fae5; color: #065f46; padding: 3px 8px; border-radius: 99px; border: 1px solid #6ee7b7; }
+    .pill-3 { background: #fef3c7; color: #92400e; padding: 3px 8px; border-radius: 99px; border: 1px solid #fcd34d; }
     .section { padding: 14px 16px; border-bottom: 1px solid #e2e8f0; }
-    .section:last-child { border-bottom: none; }
-    .section-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; color: #475569; font-weight: 800; margin-bottom: 8px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    td { padding: 6px 0; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
-    td.label { font-weight: 700; color: #334155; width: 44%; }
-    td.val { color: #0f172a; font-weight: 500; }
-    .check-list { list-style: none; font-size: 13px; line-height: 1.5; }
-    .check-list li { margin-bottom: 6px; padding-left: 18px; position: relative; }
-    .check-list li::before { content: "✓"; position: absolute; left: 0; color: #16a34a; font-weight: 900; }
-    .footer { background: #f8fafc; padding: 10px 16px; font-size: 11px; color: #64748b; text-align: center; line-height: 1.4; }
+    .section.tinted { background: #f8fafc; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    tr { border-bottom: 1px solid #e2e8f0; }
+    tr:last-child { border-bottom: none; }
+    td { padding: 7px 2px; vertical-align: top; }
+    td.k { width: 42%; font-weight: 700; color: #334155; }
+    td.v { font-weight: 600; color: #0f172a; }
+    .hl-green { color: #047857; font-weight: 800; }
+    .inspect-row { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 9px; font-size: 12.5px; line-height: 1.4; }
+    .inspect-row:last-child { margin-bottom: 0; }
+    .badge-num { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; color: #fff; font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .b1 { background: #2563eb; }
+    .b2 { background: #059669; }
+    .b3 { background: #d97706; }
+    .footer { background: #0f172a; color: #cbd5e1; padding: 11px 16px; font-size: 10.5px; line-height: 1.45; text-align: center; }
   </style>
 </head>
 <body>
-  <div class="card">
+  <div class="doc">
+    <div class="top-strip">
+      <span>NY VTL &sect; 102-c &bull; NYC LL-39</span>
+      <span>DOC ID: A10-C2-500W</span>
+    </div>
     <div class="header">
-      <div class="sub">NYC Micromobility Legal &amp; Spec Verification</div>
-      <h1>ARROW 10 ELECTRIC BICYCLE</h1>
+      <div class="header-text">
+        <div class="agency">NYC Micromobility Compliance Record</div>
+        <h1>ARROW 10 E-BIKE</h1>
+        <div class="sub">48V Lithium-Ion &bull; 500W Hub &bull; 26&quot; Frame</div>
+      </div>
+      <div class="seal">
+        <span class="chk">&#10003;</span>
+        <span class="txt">Class 2<br>Verified</span>
+      </div>
     </div>
-
-    <div class="badge-bar">
-      CLASS 2 E-BIKE (NY VTL § 102-c) — NO DMV PLATE REQUIRED
+    <div class="status-bar">
+      <span>STREET-LEGAL CLASS 2 E-BIKE</span>
+      <span class="status-pill">NO DMV PLATE REQ.</span>
     </div>
-
-    <div class="bike-photo">
-      <img src="https://epcyclingbike.com" alt="Arrow 10 Electric Bicycle Side Profile" />
-      <div class="caption">Factory Reference Profile — Arrow 10 (48V / 500W)</div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="k-lbl">DMV Plate</div><div class="k-val">Not Required</div></div>
+      <div class="kpi"><div class="k-lbl">Motor Output</div><div class="k-val">500W (&le;750W)</div></div>
+      <div class="kpi"><div class="k-lbl">Max Assist</div><div class="k-val">20 MPH Cap</div></div>
     </div>
-
+    <div class="visual-sec">
+      <span class="sec-tag">Frame Profile &amp; Officer Inspection Pins</span>
+      <div class="diagram-card">
+        <svg viewBox="0 0 420 190" width="100%" height="auto" xmlns="http://w3.org">
+          <line x1="20" y1="168" x2="400" y2="168" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+          <circle cx="95" cy="122" r="44" fill="none" stroke="#0f172a" stroke-width="6.5"/>
+          <circle cx="95" cy="122" r="36" fill="none" stroke="#64748b" stroke-width="1.5"/>
+          <circle cx="95" cy="122" r="15" fill="#1e3a8a" stroke="#3b82f6" stroke-width="3"/>
+          <circle cx="325" cy="122" r="44" fill="none" stroke="#0f172a" stroke-width="6.5"/>
+          <circle cx="325" cy="122" r="36" fill="none" stroke="#64748b" stroke-width="1.5"/>
+          <circle cx="325" cy="122" r="6" fill="#0f172a"/>
+          <path d="M 74 74 L 138 74 L 152 88 M 84 74 L 95 122 M 128 74 L 148 122" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+          <path d="M 95 122 L 178 122 L 156 64 L 95 122 Z" fill="none" stroke="#dc2626" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M 156 64 L 266 60 L 178 122" fill="none" stroke="#dc2626" stroke-width="5.5" stroke-linejoin="round"/>
+          <path d="M 262 46 L 274 78 L 325 122" fill="none" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M 262 46 L 255 30 L 240 28" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+          <line x1="156" y1="64" x2="148" y2="40" stroke="#334155" stroke-width="4"/>
+          <rect x="134" y="35" width="26" height="7" rx="3.5" fill="#0f172a"/>
+          <rect x="141" y="68" width="15" height="48" rx="3" fill="#064e3b" stroke="#10b981" stroke-width="2.5"/>
+          <circle cx="178" cy="122" r="10" fill="#334155"/>
+          <line x1="178" y1="122" x2="190" y2="140" stroke="#0f172a" stroke-width="3"/>
+          <rect x="184" y="138" width="12" height="4" rx="1" fill="#0f172a"/>
+          <circle cx="95" cy="96" r="11" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+          <text x="95" y="100" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="900">1</text>
+          <circle cx="122" cy="92" r="11" fill="#059669" stroke="#ffffff" stroke-width="2"/>
+          <text x="122" y="96" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="900">2</text>
+          <circle cx="282" cy="60" r="11" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+          <text x="282" y="64" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="900">3</text>
+        </svg>
+        <div class="legend">
+          <span class="pill-1">1 &bull; 500W Hub Stamp</span>
+          <span class="pill-2">2 &bull; UL-2849 Battery</span>
+          <span class="pill-3">3 &bull; Frame Serial</span>
+        </div>
+      </div>
+    </div>
     <div class="section">
-      <div class="section-title">NY State &amp; NYC Legal Status</div>
+      <span class="sec-tag">NY State &amp; NYC Statutory Classification</span>
       <table>
-        <tr><td class="label">Classification:</td><td class="val">Class 2 Electric Bicycle (NY VTL § 102-c)</td></tr>
-        <tr><td class="label">DMV Registration:</td><td class="val"><strong>Not Required</strong> under NY State Law</td></tr>
-        <tr><td class="label">Driver's License:</td><td class="val"><strong>Not Required</strong> (Min. Age 16)</td></tr>
-        <tr><td class="label">NYC Speed Rule:</td><td class="val">20 MPH Assist Cap (15 MPH NYC E-Bike Limit)</td></tr>
+        <tr><td class="k">Legal Category:</td><td class="v">Class 2 Electric Bicycle (NY VTL &sect; 102-c)</td></tr>
+        <tr><td class="k">DMV Registration:</td><td class="v hl-green">Exempt &mdash; No Plate or Title Required</td></tr>
+        <tr><td class="k">Operator License:</td><td class="v hl-green">Not Required (Minimum Age: 16)</td></tr>
+        <tr><td class="k">Roadway Access:</td><td class="v">NYC Bike Lanes, Greenways &amp; Streets (&le;15 MPH NYC limit)</td></tr>
       </table>
     </div>
-
-    <div class="section">
-      <div class="section-title">Factory Technical Specifications</div>
+    <div class="section tinted">
+      <span class="sec-tag">Factory Technical Specifications</span>
       <table>
-        <tr><td class="label">Motor Power:</td><td class="val">500W Rear Hub Motor (≤750W NY Legal Limit)</td></tr>
-        <tr><td class="label">Drive System:</td><td class="val">Operable Pedals (6-Speed) + Throttle</td></tr>
-        <tr><td class="label">Battery Safety:</td><td class="val">UL-2849 / UL-2271 Certified (NYC Local Law 39)</td></tr>
-        <tr><td class="label">Wheel / Frame:</td><td class="val">26" × 1.95" Tires | Aluminum Alloy Frame</td></tr>
+        <tr><td class="k">Motor Output:</td><td class="v">500W Brushless Rear Hub (&le;750W Limit)</td></tr>
+        <tr><td class="k">Propulsion:</td><td class="v">Operable Pedals (6-Speed) + Throttle</td></tr>
+        <tr><td class="k">Governed Speed:</td><td class="v">20 MPH Factory Assist Cutoff</td></tr>
+        <tr><td class="k">Battery Standard:</td><td class="v">48V Li-Ion &bull; UL-2849 / UL-2271 (NYC LL-39)</td></tr>
       </table>
     </div>
-
     <div class="section">
-      <div class="section-title">Officer Physical Stamp Locations</div>
-      <ul class="check-list">
-        <li><strong>Motor Stamp:</strong> Engraved "48V 500W" on rear wheel hub casing.</li>
-        <li><strong>UL Safety Sticker:</strong> Printed on removable battery pack behind seat tube.</li>
-        <li><strong>Serial / VIN:</strong> Stamped on front head tube / bottom bracket.</li>
-      </ul>
-    </div>
-
-    <div class="footer">
-      Reflects factory stock specifications for the Arrow 10 e-bike. Operator must maintain stock motor/speed compliance and obey all NYC DOT rules.
-    </div>
-  </div>
-</body>
-</html>
+      <span class="sec-tag">Officer Physical Verification Points</span>
