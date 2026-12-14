@@ -1,4 +1,4 @@
-html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -220,17 +220,18 @@ table.form-tbl td.v { font-weight: 600; color: #0f172a; position: relative; padd
 <div class="i-note">Field Check: Engraved on the front steering head tube or underside of the bottom bracket.</div>
 </div>
 </div>
-<div id="tab-arrow" class="view-panel">
+</div>
+<div id="tab-whizz" class="view-panel">
 <div class="title-block">
 <div>
 <div class="kicker">Micromobility Specification Sheet</div>
-<h1>ARROW 10 E-BIKE</h1>
-<div class="sub">OEM 48V Li-Ion •; 500W Hub •; 26"; Frame</div>
+<h1>WHIZZ STORM-2 E-BIKE</h1>
+<div class="sub">OEM 48V Li-Ion •; 500W Hub •; 26"; Delivery Frame</div>
 </div>
-<div class="stamp">
-<div class="s-top">NY Legal</div>
-<div class="s-main">CLASS 2</div>
-</div>
+
+NY Legal
+CLASS 2
+
 </div>
 <div class="verdict">
 <span class="v-txt">&#10003; EXEMPT FROM DMV REGISTRATION &; PLATES</span>
@@ -242,93 +243,19 @@ table.form-tbl td.v { font-weight: 600; color: #0f172a; position: relative; padd
 <div class="cell"><div class="c-lbl">Max Assist</div><div class="c-val">20 MPH Cap</div></div>
 </div>
 <div class="sec-bar">
-<span>1. Factory Photo &; Tap Pins</span>
-<span>Tap to Highlight</span>
+<span>Statutory Classification &; Specs</span>
+<span>NY VTL §; 102-c</span>
 </div>
-<div class="photo-area">
-<div class="photo-frame">
-<img src="IMG_1037.jpeg" alt="Arrow 10 Electric Bicycle Side Profile" />
-<div class="pins">
-<button type="button" class="pin-btn" onclick="focusPin(1, this)">[1] 500W Rear Hub</button>
-<button type="button" class="pin-btn" onclick="focusPin(2, this)">[2] UL-2849 Battery</button>
-<button type="button" class="pin-btn" onclick="focusPin(3, this)">[3] Frame Serial/VIN</button>
-</div>
-</div>
-</div>
-<div class="sec-bar">
-<span>2. Statutory Rules &; Specs</span>
-<span>Tap Row for Law</span>
-</div>
-<table class="form-tbl">
-<tr class="law-row" onclick="toggleLaw('law1')">
-<td class="k">Vehicle Class</td>
-<td class="v">Class 2 E-Bike (NY VTL §; 102-c)<span class="tap-hint">+</span></td>
-</tr>
-<tr><td colspan="2" style="padding:0;"><div id="law1" class="law-detail"><strong>NY VTL §; 102-c(b):</strong> Defines a Class 2 bicycle with electric assist as having an electric motor ≤;750W equipped with a throttle that ceases to provide assistance at 20 MPH.</div></td></tr>
-<tr class="law-row" onclick="toggleLaw('law2')">
-<td class="k">2026 Rule Status</td>
-<td class="v ok">Legal &; Exempt from Class 3 Ban<span class="tap-hint">+</span></td>
-</tr>
-<tr><td colspan="2" style="padding:0;"><div id="law2" class="law-detail"><strong>NYC Micromobility Law (Dec. 2026):</strong> Phases out high-speed 25 MPH Class 3 e-bikes while preserving street-legal status for 20 MPH Class 2 e-bikes.</div></td></tr>
-<tr class="law-row" onclick="toggleLaw('law3')">
-<td class="k">DMV Plate &; License</td>
-<td class="v ok">Not Required (Min. Age 16)<span class="tap-hint">+</span></td>
-</tr>
-<tr><td colspan="2" style="padding:0;"><div id="law3" class="law-detail"><strong>NY VTL §; 1242(1) &; (9):</strong> Electric bicycles are exempt from DMV title, registration plates, insurance, and driver's license requirements.</div></td></tr>
-<tr class="law-row" onclick="toggleLaw('law4')">
-<td class="k">Frame &; UL Battery</td>
-<td class="v">VTL §; 1242(11) •; NYC LL-39<span class="tap-hint">+</span></td>
-</tr>
-<tr><td colspan="2" style="padding:0;"><div id="law4" class="law-detail"><strong>VTL §; 1242(11) &; NYC LL-39:</strong> Requires permanent manufacturer Class/Wattage/Speed label on frame and UL-2849 / UL-2271 battery certification.</div></td></tr>
-</table>
-<div class="sec-bar">
-<span>3. Rider Pre-Shift Gear Check</span>
-<span>Tap to Verify</span>
-</div>
-<div class="chk-grid">
-<div class="chk-item checked" onclick="this.classList.toggle('checked')"><span class="box-ok">&#10003;</span> Operable Pedals &; Brakes</div>
-<div class="chk-item checked" onclick="this.classList.toggle('checked')"><span class="box-ok">&#10003;</span> Commercial Rider Helmet</div>
-<div class="chk-item checked" onclick="this.classList.toggle('checked')"><span class="box-ok">&#10003;</span> Front White / Rear Red Light</div>
-<div class="chk-item checked" onclick="this.classList.toggle('checked')"><span class="box-ok">&#10003;</span> Bell / Horn &; Reflectors</div>
-</div>
-<div class="sec-bar">
-<span>4. Officer Inspection Points</span>
-<span>On-Frame</span>
-</div>
-<div class="inspect-pad">
-<div id="pin1" class="i-line">
-<span class="i-num">1</span><strong>Rear Hub Casing:</strong> Etched <code>48V 500W</code> motor power rating.
-<div class="i-note">Field Check: Located on the left-side rear hub motor shell next to the disc rotor.</div>
-</div>
-<div id="pin2" class="i-line">
-<span class="i-num">2</span><strong>Battery Housing:</strong> Permanent <strong>UL-2849 / UL-2271</strong> label behind seat tube.
-<div class="i-note">Field Check: Printed on the vertical 48V removable battery casing facing the rear wheel.</div>
-</div>
-<div id="pin3" class="i-line">
-<span class="i-num">3</span><strong>Head Tube / Bracket:</strong> Stamped frame serial number &; class decal.
-<div class="i-note">Field Check: Engraved on the front steering head tube or underside of the bottom bracket.</div>
-</div>
-</div>
-</div>
-<div id="tab-whizz" class="view-panel">
-<div class="title-block">
-<div><div class="kicker">Micromobility Specification Sheet</div><h1>WHIZZ STORM-2 E-BIKE</h1><div class="sub">OEM 48V Li-Ion •; 500W Hub •; 26"; Delivery Frame</div></div>
-<div class="stamp"><div class="s-top">NY Legal</div><div class="s-main">CLASS 2</div></div>
-</div>
-<div class="verdict"><span class="v-txt">&#10003; EXEMPT FROM DMV REGISTRATION &; PLATES</span><span class="v-tag">CLASS 2 LEGAL</span></div>
-<div class="grid-3">
-<div class="cell"><div class="c-lbl">DMV Plate</div><div class="c-val">Not Required</div></div>
-<div class="cell"><div class="c-lbl">Rated Motor</div><div class="c-val">500W (≤;750W)</div></div>
-<div class="cell"><div class="c-lbl">Max Assist</div><div class="c-val">20 MPH Cap</div></div>
-</div>
-<div class="sec-bar"><span>Statutory Classification &; Specs</span><span>NY VTL §; 102-c</span></div>
 <table class="form-tbl">
 <tr><td class="k">Models</td><td class="v">Whizz Storm-2, Whizz Breeze</td></tr>
 <tr><td class="k">2026 Rule Status</td><td class="v ok">Active &; Legal (Exempt from Class 3 Phase-Out)</td></tr>
 <tr><td class="k">DMV Plate / License</td><td class="v ok">Not Required under NY State Law</td></tr>
 <tr><td class="k">Battery Standard</td><td class="v">UL-2849 / UL-2271 Certified (NYC LL-39)</td></tr>
 </table>
-<div class="sec-bar"><span>Rider Pre-Shift Gear Check</span><span>Tap to Verify</span></div>
+<div class="sec-bar">
+<span>Rider Pre-Shift Gear Check</span>
+<span>Tap to Verify</span>
+</div>
 <div class="chk-grid">
 <div class="chk-item checked" onclick="this.classList.toggle('checked')"><span class="box-ok">&#10003;</span> Operable Pedals &; Brakes</div>
 <div class="chk-item checked" onclick="this.classList.toggle('checked')"><span class="box-ok">&#10003;</span> Commercial Rider Helmet</div>
@@ -338,14 +265,21 @@ table.form-tbl td.v { font-weight: 600; color: #0f172a; position: relative; padd
 </div>
 <div id="tab-fly" class="view-panel">
 <div class="title-block">
-<div><div class="kicker">Micromobility Specification Sheet</div><h1>FLY E-BIKE / MOPED</h1><div class="sub">Tap configuration below to verify NY rules</div></div>
+<div>
+<div class="kicker">Micromobility Specification Sheet</div>
+<h1>FLY E-BIKE / MOPED</h1>
+<div class="sub">Tap configuration below to verify NY rules</div>
+</div>
 </div>
 <div class="mode-switch">
 <button type="button" id="btnEbike" class="mode-btn active-ebike" onclick="setFlyMode('ebike')">Pedal E-Bike (Class 2)</button>
 <button type="button" id="btnMoped" class="mode-btn" onclick="setFlyMode('moped')">Moped (Class B/C)</button>
 </div>
 <div id="flyEbike">
-<div class="verdict"><span class="v-txt">&#10003; CLASS 2 E-BIKE —; NO DMV PLATE REQ.</span><span class="v-tag">VTL §; 102-c</span></div>
+<div class="verdict">
+<span class="v-txt">&#10003; CLASS 2 E-BIKE —; NO DMV PLATE REQ.</span>
+<span class="v-tag">VTL §; 102-c</span>
+</div>
 <table class="form-tbl">
 <tr><td class="k">Eligible Models</td><td class="v">Fly-7, Fly-9, Fly-10 (With Operable Pedals)</td></tr>
 <tr><td class="k">Motor &; Speed</td><td class="v ok">≤;750W Motor •; 20 MPH Assist Cap</td></tr>
@@ -353,7 +287,10 @@ table.form-tbl td.v { font-weight: 600; color: #0f172a; position: relative; padd
 </table>
 </div>
 <div id="flyMoped" style="display:none;">
-<div class="verdict moped-v"><span class="v-txt">LIMITED-USE MOTORCYCLE —; PLATE REQ.</span><span class="v-tag">VTL §; 121-b</span></div>
+<div class="verdict moped-v">
+<span class="v-txt">LIMITED-USE MOTORCYCLE —; PLATE REQ.</span>
+<span class="v-tag">VTL §; 121-b</span>
+</div>
 <table class="form-tbl">
 <tr><td class="k">Eligible Models</td><td class="v">Fly-8, Fly-11, Z6, Scout (No Pedals / >;20 MPH)</td></tr>
 <tr><td class="k">DMV Registration</td><td class="v req">Valid NY DMV Moped Plate &; Sticker Required</td></tr>
