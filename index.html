@@ -310,20 +310,16 @@ table.form-tbl td.v { font-weight: 600; color: #0f172a; position: relative; padd
 </div>
 </div>
   <div id="alertModal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')">
-    <form class="modal-card" action="https://formsubmit.co/aleciarobinson1971@gmail.com" method="POST">
+    <div class="modal-card">
       <h3>NYC Rider Law &amp; Theft Alerts</h3>
-      <p>Enter your phone or email to receive instant alerts on NYC e-bike laws and register your frame serial number.</p>
-      <input type="hidden" name="_subject" value="New NYC E-Bike Rider Registration!" />
-      <input type="hidden" name="_captcha" value="false" />
-      <input type="text" name="contact" placeholder="Phone Number (SMS) or Email" required />
-      <input type="text" name="serial" placeholder="Bike Serial / VIN (Optional)" />
-      <input type="text" name="model" placeholder="Bike Model (e.g., Arrow 10, Whizz, Fly)" />
+      <p>Register your frame serial number and contact info on our official intake sheet to receive free NYC e-bike law alerts.</p>
       <div class="modal-actions">
-        <button type="submit" class="btn-save">Register Free</button>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScn9estt3iWJlPVJAYDsk975QfE8mJcFjJddz_1NQv8_MYbOg/viewform?usp=dialog" target="_blank" class="btn-save" style="text-align:center;text-decoration:none;">Open Registration Form &rarr;</a>
         <button type="button" class="btn-close" onclick="document.getElementById('alertModal').classList.remove('open')">Close</button>
       </div>
-    </form>
+    </div>
   </div>
+
 <script>
 const params = new URLSearchParams(window.location.search);
 const id = params.get('id');
