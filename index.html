@@ -101,34 +101,37 @@ table.form-tbl td.v { font-weight: 600; color: #0f172a; position: relative; padd
 <span id="cardIdDisplay">CARD ID: NYC-MM-STD</span>
 <span class="active-dot">&#9679; INTERACTIVE RECORD</span>
 </div>
-<div class="nav-models">
-<button type="button" class="nav-btn current" onclick="showTab('all', this)">All Models</button>
-<button type="button" class="nav-btn" onclick="showTab('arrow', this)">Arrow 10</button>
-<button type="button" class="nav-btn" onclick="showTab('whizz', this)">Whizz Storm-2</button>
-<button type="button" class="nav-btn" onclick="showTab('fly', this)">Fly E-Bike</button>
-</div>
-<div id="tab-all" class="view-panel active">
-<div class="title-block">
-<div>
-<div class="kicker">Universal Officer Verification Hub</div>
-<h1>NYC E-BIKE &; MOPED SPECS</h1>
-<div class="sub">Tap any model below to open its compliance sheet</div>
-</div>
-</div>
-<div class="sec-bar"><span>Verified NYC Commercial Models</span><span>Tap to Open</span></div>
-<div class="model-list">
-<button type="button" class="model-card" onclick="openModel('arrow', 1)">
-<div><div class="m-title">Arrow 10 Electric Bike</div><div class="m-sub">500W Hub •; 20 MPH •; UL-2849 Battery</div></div>
-<span class="m-badge">CLASS 2 →;</span>
-</button>
-<button type="button" class="model-card" onclick="openModel('whizz', 2)">
-<div><div class="m-title">Whizz Storm-2 / Breeze</div><div class="m-sub">500W Hub •; 20 MPH •; UL-2849 Battery</div></div>
-<span class="m-badge">CLASS 2 →;</span>
-</button>
-<button type="button" class="model-card" onclick="openModel('fly', 3)">
-<div><div class="m-title">Fly E-Bike / Moped Series</div><div class="m-sub">Class 2 E-Bike vs. Class B/C Plated Moped</div></div>
-<span class="m-badge moped">SPEC GUIDE →;</span>
-</button>
+    <div class="nav-models">
+      <a href="index.html" style="text-decoration:none;font-size:10px;font-weight:800;padding:5px 9px;border-radius:3px;background:#0f172a;color:#ffffff;white-space:nowrap;">All Models</a>
+      <a href="arrow10.html" style="text-decoration:none;font-size:10px;font-weight:800;padding:5px 9px;border-radius:3px;border:1px solid #94a3b8;background:#ffffff;color:#1e293b;white-space:nowrap;">Arrow 10</a>
+      <a href="whizz.html" style="text-decoration:none;font-size:10px;font-weight:800;padding:5px 9px;border-radius:3px;border:1px solid #94a3b8;background:#ffffff;color:#1e293b;white-space:nowrap;">Whizz Storm-2</a>
+      <a href="fly.html" style="text-decoration:none;font-size:10px;font-weight:800;padding:5px 9px;border-radius:3px;border:1px solid #94a3b8;background:#ffffff;color:#1e293b;white-space:nowrap;">Fly E-Bike</a>
+    </div>
+    <div id="tab-all" class="view-panel active">
+      <div class="title-block">
+        <div>
+          <div class="kicker">Universal Officer Verification Hub</div>
+          <h1>NYC E-BIKE &amp; MOPED SPECS</h1>
+          <div class="sub">Tap any model below to open its compliance sheet</div>
+        </div>
+      </div>
+      <div class="sec-bar"><span>Verified NYC Commercial Models</span><span>Tap to Open</span></div>
+      <div class="model-list">
+        <button type="button" class="model-card" onclick="location.href='arrow10.html'">
+          <div><div class="m-title">Arrow 10 Electric Bike</div><div class="m-sub">500W Hub &bull; 20 MPH &bull; UL-2849 Battery</div></div>
+          <span class="m-badge">CLASS 2 &rarr;</span>
+        </button>
+        <button type="button" class="model-card" onclick="location.href='whizz.html'">
+          <div><div class="m-title">Whizz Storm-2 / Breeze</div><div class="m-sub">500W Hub &bull; 20 MPH &bull; UL-2849 Battery</div></div>
+          <span class="m-badge">CLASS 2 &rarr;</span>
+        </button>
+        <button type="button" class="model-card" onclick="location.href='fly.html'">
+          <div><div class="m-title">Fly E-Bike / Moped Series</div><div class="m-sub">Class 2 E-Bike vs. Class B/C Plated Moped</div></div>
+          <span class="m-badge moped">SPEC GUIDE &rarr;</span>
+        </button>
+      </div>
+    </div>
+
 </div>
 </div>
 <div id="tab-arrow" class="view-panel">
