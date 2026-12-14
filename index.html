@@ -309,18 +309,21 @@ table.form-tbl td.v { font-weight: 600; color: #0f172a; position: relative; padd
 <strong>TECHNICAL REFERENCE NOTICE:</strong> Independent OEM specification &; NY statutory reference hub (not an official government document). Operator must maintain stock compliance and obey all NYC DOT &; NY VTL rules.
 </div>
 </div>
-<div id="alertModal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')">
-<div class="modal-card">
-<h3>NYC Rider Law &; Theft Alerts</h3>
-<p>Enter your phone or email to receive instant alerts on NYC e-bike laws and register your frame serial number.</p>
-<input type="text" id="riderContact" placeholder="Phone Number (SMS) or Email" />
-<input type="text" id="riderSerial" placeholder="Bike Serial / VIN (Optional)" />
-<div class="modal-actions">
-<button type="button" class="btn-save" onclick="saveAlert()">Register Free</button>
-<button type="button" class="btn-close" onclick="document.getElementById('alertModal').classList.remove('open')">Close</button>
-</div>
-</div>
-</div>
+  <div id="alertModal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')">
+    <form class="modal-card" action="https://formsubmit.co/aleciarobinson1971@gmail.com" method="POST">
+      <h3>NYC Rider Law &amp; Theft Alerts</h3>
+      <p>Enter your phone or email to receive instant alerts on NYC e-bike laws and register your frame serial number.</p>
+      <input type="hidden" name="_subject" value="New NYC E-Bike Rider Registration!" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="text" name="contact" placeholder="Phone Number (SMS) or Email" required />
+      <input type="text" name="serial" placeholder="Bike Serial / VIN (Optional)" />
+      <input type="text" name="model" placeholder="Bike Model (e.g., Arrow 10, Whizz, Fly)" />
+      <div class="modal-actions">
+        <button type="submit" class="btn-save">Register Free</button>
+        <button type="button" class="btn-close" onclick="document.getElementById('alertModal').classList.remove('open')">Close</button>
+      </div>
+    </form>
+  </div>
 <script>
 const params = new URLSearchParams(window.location.search);
 const id = params.get('id');
