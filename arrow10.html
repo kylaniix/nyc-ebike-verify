@@ -186,18 +186,17 @@
     </div>
   </div>
 
-  <div id="alertModal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')">
+    <div id="alertModal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')">
     <div class="modal-card">
       <h3>NYC Rider Law &amp; Theft Alerts</h3>
-      <p>Enter your phone or email to receive instant alerts on NYC e-bike laws and register your frame serial number.</p>
-      <input type="text" id="riderContact" placeholder="Phone Number (SMS) or Email" />
-      <input type="text" id="riderSerial" placeholder="Bike Serial / VIN (Optional)" />
+      <p>Register your frame serial number and contact info on our official intake sheet to receive free NYC e-bike law alerts.</p>
       <div class="modal-actions">
-        <button type="button" class="btn-save" onclick="saveAlert()">Register Free</button>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScn9estt3iWJlPVJAYDsk975QfE8mJcFjJddz_1NQv8_MYbOg/viewform?usp=dialog" target="_blank" class="btn-save" style="text-align:center;text-decoration:none;">Open Registration Form &rarr;</a>
         <button type="button" class="btn-close" onclick="document.getElementById('alertModal').classList.remove('open')">Close</button>
       </div>
     </div>
   </div>
+
 
   <script>
     const params = new URLSearchParams(window.location.search);
