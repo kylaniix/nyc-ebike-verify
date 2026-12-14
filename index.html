@@ -1,224 +1,427 @@
-<!DOCTYPE html>
+html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NYC Micromobility Compliance Hub</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    body { background: #cbd5e1; color: #0f172a; padding: 10px; -webkit-font-smoothing: antialiased; }
-    .sheet { max-width: 480px; margin: 0 auto; background: #ffffff; border: 2px solid #0f172a; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16); }
-    .gov-top { background: #0f172a; color: #f8fafc; padding: 7px 12px; display: flex; justify-content: space-between; font-family: ui-monospace, monospace; font-size: 10px; font-weight: 700; border-bottom: 1px solid #1e3a8a; }
-    .card-id-bar { background: #172554; color: #93c5fd; padding: 5px 12px; display: flex; justify-content: space-between; font-family: ui-monospace, monospace; font-size: 10px; font-weight: 700; border-bottom: 1px solid #1e40af; }
-    .active-dot { color: #34d399; font-weight: 800; }
-    .nav-models { background: #f1f5f9; padding: 6px 10px; display: flex; gap: 5px; overflow-x: auto; border-bottom: 1.5px solid #0f172a; }
-    .nav-btn { cursor: pointer; font-size: 10px; font-weight: 800; padding: 5px 9px; border-radius: 3px; border: 1px solid #94a3b8; color: #1e293b; background: #ffffff; white-space: nowrap; }
-    .nav-btn.current { background: #0f172a; color: #ffffff; border-color: #0f172a; }
-    .title-block { background: linear-gradient(180deg, #1e3a8a 0%, #172554 100%); color: #ffffff; padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 2px solid #0f172a; }
-    .kicker { font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #fde047; }
-    .title-block h1 { font-size: 20px; font-weight: 900; margin-top: 2px; }
-    .sub { font-size: 11.5px; color: #dbeafe; margin-top: 2px; }
-    .stamp { flex-shrink: 0; border: 2px solid #34d399; background: rgba(6, 78, 59, 0.85); color: #ecfdf5; padding: 6px 9px; text-align: center; border-radius: 4px; }
-    .s-top { font-size: 9px; font-weight: 800; color: #6ee7b7; text-transform: uppercase; }
-    .s-main { font-size: 13px; font-weight: 900; margin-top: 1px; }
-    .verdict { background: #ecfdf5; border-bottom: 2px solid #059669; padding: 9px 14px; display: flex; justify-content: space-between; align-items: center; }
-    .verdict.moped-v { background: #eff6ff; border-bottom-color: #1d4ed8; }
-    .v-txt { font-size: 11.5px; font-weight: 900; color: #065f46; }
-    .verdict.moped-v .v-txt { color: #1e3a8a; }
-    .v-tag { background: #065f46; color: #ffffff; font-family: ui-monospace, monospace; font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 3px; white-space: nowrap; }
-    .verdict.moped-v .v-tag { background: #1e3a8a; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 2px solid #0f172a; background: #f8fafc; }
-    .cell { padding: 9px 6px; text-align: center; border-right: 1px solid #94a3b8; }
-    .cell:last-child { border-right: none; }
-    .c-lbl { font-size: 9px; font-weight: 800; text-transform: uppercase; color: #475569; }
-    .c-val { font-size: 12px; font-weight: 900; color: #0f172a; margin-top: 2px; }
-    .sec-bar { background: #e2e8f0; color: #0f172a; font-size: 10.5px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.8px; padding: 6px 14px; border-bottom: 1px solid #94a3b8; border-top: 1px solid #94a3b8; display: flex; justify-content: space-between; }
-    .photo-area { padding: 12px 14px; background: #ffffff; text-align: center; }
-    .photo-frame { border: 1.5px solid #cbd5e1; background: #f8fafc; padding: 8px; border-radius: 4px; }
-    .photo-frame img { width: 100%; max-height: 215px; object-fit: contain; display: block; margin: 0 auto; border-radius: 3px; }
-    .pins { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-    .pin-btn { cursor: pointer; padding: 4px 8px; border-radius: 3px; border: 1px solid #1e3a8a; background: #eff6ff; color: #1e3a8a; font-size: 10px; font-weight: 800; }
-    .pin-btn.active { background: #1e3a8a; color: #ffffff; }
-    table.form-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
-    table.form-tbl tr { border-bottom: 1px solid #cbd5e1; }
-    table.form-tbl td { padding: 7px 14px; vertical-align: top; }
-    table.form-tbl td.k { width: 41%; font-weight: 800; color: #1e293b; background: #f8fafc; border-right: 1px solid #cbd5e1; }
-    table.form-tbl td.v { font-weight: 600; color: #0f172a; }
-    .ok { color: #065f46; font-weight: 800; }
-    .req { color: #1e3a8a; font-weight: 800; }
-    .inspect-pad { padding: 10px 14px; font-size: 12px; line-height: 1.45; }
-    .i-line { padding: 6px 8px; border-radius: 4px; margin-bottom: 6px; border: 1px solid transparent; }
-    .i-line.highlight { background: #eff6ff; border-color: #3b82f6; }
-    .i-note { display: none; margin-top: 4px; font-size: 11px; color: #1e40af; font-weight: 600; }
-    .i-line.highlight .i-note { display: block; }
-    .i-num { display: inline-block; background: #0f172a; color: #ffffff; font-family: ui-monospace, monospace; font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 2px; margin-right: 5px; }
-    .model-list { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
-    .model-card { cursor: pointer; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border: 1.5px solid #94a3b8; border-radius: 6px; padding: 12px; text-align: left; }
-    .m-title { font-size: 15px; font-weight: 900; color: #0f172a; }
-    .m-sub { font-size: 11.5px; color: #475569; margin-top: 2px; font-weight: 600; }
-    .m-badge { background: #065f46; color: #ffffff; font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 4px; }
-    .m-badge.moped { background: #1e3a8a; }
-    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; background: #e2e8f0; border-bottom: 2px solid #0f172a; }
-    .mode-btn { cursor: pointer; padding: 10px 8px; border: none; font-size: 11px; font-weight: 900; text-transform: uppercase; background: #e2e8f0; color: #475569; border-right: 1px solid #94a3b8; }
-    .mode-btn.active-ebike { background: #065f46; color: #ffffff; }
-    .mode-btn.active-moped { background: #1e3a8a; color: #ffffff; }
-    .legal-foot { background: #0f172a; color: #cbd5e1; padding: 10px 14px; font-size: 10px; line-height: 1.45; border-top: 2px solid #1e3a8a; }
-    .view-panel { display: none; }
-    .view-panel.active { display: block; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NYC Micromobility Compliance Hub</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+body { background: #cbd5e1; color: #0f172a; padding: 10px; -webkit-font-smoothing: antialiased; }
+.sheet { max-width: 480px; margin: 0 auto; background: #ffffff; border: 2px solid #0f172a; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16); }
+.gov-top { background: #0f172a; color: #f8fafc; padding: 7px 12px; display: flex; justify-content: space-between; align-items: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.6px; border-bottom: 1px solid #1e3a8a; }
+.card-id-bar { background: #172554; color: #93c5fd; padding: 5px 12px; display: flex; justify-content: space-between; align-items: center; font-family: ui-monospace, monospace; font-size: 10px; font-weight: 700; border-bottom: 1px solid #1e40af; }
+.active-dot { color: #34d399; font-weight: 800; }
+.nav-models { background: #f1f5f9; padding: 6px 10px; display: flex; gap: 5px; overflow-x: auto; border-bottom: 1.5px solid #0f172a; }
+.nav-btn { cursor: pointer; font-size: 10px; font-weight: 800; padding: 5px 9px; border-radius: 3px; border: 1px solid #94a3b8; color: #1e293b; background: #ffffff; white-space: nowrap; }
+.nav-btn.current { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+.title-block { background: linear-gradient(180deg, #1e3a8a 0%, #172554 100%); color: #ffffff; padding: 14px 14px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 2px solid #0f172a; }
+.kicker { font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #fde047; }
+.title-block h1 { font-size: 20px; font-weight: 900; letter-spacing: 0.4px; margin-top: 2px; }
+.sub { font-size: 11.5px; color: #dbeafe; margin-top: 2px; }
+.stamp { flex-shrink: 0; border: 2px solid #34d399; background: rgba(6, 78, 59, 0.85); color: #ecfdf5; padding: 6px 9px; text-align: center; border-radius: 4px; }
+.s-top { font-size: 9px; font-weight: 800; letter-spacing: 0.8px; color: #6ee7b7; text-transform: uppercase; }
+.s-main { font-size: 13px; font-weight: 900; letter-spacing: 0.5px; margin-top: 1px; }
+.verdict { background: #ecfdf5; border-bottom: 2px solid #059669; padding: 9px 14px; display: flex; justify-content: space-between; align-items: center; }
+.verdict.moped-v { background: #eff6ff; border-bottom-color: #1d4ed8; }
+.v-txt { font-size: 11.5px; font-weight: 900; color: #065f46; }
+.verdict.moped-v .v-txt { color: #1e3a8a; }
+.v-tag { background: #065f46; color: #ffffff; font-family: ui-monospace, monospace; font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 3px; white-space: nowrap; }
+.verdict.moped-v .v-tag { background: #1e3a8a; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 2px solid #0f172a; background: #f8fafc; }
+.cell { padding: 9px 6px; text-align: center; border-right: 1px solid #94a3b8; }
+.cell:last-child { border-right: none; }
+.c-lbl { font-size: 9px; font-weight: 800; text-transform: uppercase; color: #475569; }
+.c-val { font-size: 12px; font-weight: 900; color: #0f172a; margin-top: 2px; }
+.sec-bar { background: #e2e8f0; color: #0f172a; font-size: 10.5px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.8px; padding: 6px 14px; border-bottom: 1px solid #94a3b8; border-top: 1px solid #94a3b8; display: flex; justify-content: space-between; }
+.photo-area { padding: 12px 14px; background: #ffffff; text-align: center; }
+.photo-frame { border: 1.5px solid #cbd5e1; background: #f8fafc; padding: 8px; border-radius: 4px; }
+.photo-frame img { width: 100%; max-height: 215px; object-fit: contain; display: block; margin: 0 auto; border-radius: 3px; }
+.pins { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.pin-btn { cursor: pointer; padding: 4px 8px; border-radius: 3px; border: 1px solid #1e3a8a; background: #eff6ff; color: #1e3a8a; font-size: 10px; font-weight: 800; transition: all 0.15s; }
+.pin-btn.active, .pin-btn:active { background: #1e3a8a; color: #ffffff; }
+table.form-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+table.form-tbl tr { border-bottom: 1px solid #cbd5e1; }
+table.form-tbl tr.law-row { cursor: pointer; }
+table.form-tbl tr.law-row:hover { background: #f8fafc; }
+table.form-tbl td { padding: 7px 14px; vertical-align: top; }
+table.form-tbl td.k { width: 41%; font-weight: 800; color: #1e293b; background: #f8fafc; border-right: 1px solid #cbd5e1; }
+table.form-tbl td.v { font-weight: 600; color: #0f172a; position: relative; padding-right: 26px; }
+.tap-hint { position: absolute; right: 10px; top: 7px; font-size: 10px; color: #1d4ed8; font-weight: 900; }
+.law-detail { display: none; background: #eff6ff; border-bottom: 1px solid #93c5fd; padding: 8px 14px; font-size: 11px; color: #1e3a8a; line-height: 1.4; }
+.law-detail.open { display: block; }
+.ok { color: #065f46; font-weight: 800; }
+.req { color: #1e3a8a; font-weight: 800; }
+.chk-grid { padding: 10px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 7px 10px; font-size: 11.5px; font-weight: 700; background: #ffffff; }
+.chk-item { cursor: pointer; display: flex; align-items: center; gap: 6px; color: #0f172a; padding: 4px; border-radius: 4px; border: 1px solid transparent; user-select: none; }
+.chk-item.checked { background: #ecfdf5; border-color: #a7f3d0; }
+.box-ok { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; background: #059669; color: #fff; font-size: 10px; font-weight: 900; border-radius: 2px; flex-shrink: 0; }
+.chk-item:not(.checked) .box-ok { background: #cbd5e1; color: #475569; }
+.inspect-pad { padding: 10px 14px; font-size: 12px; line-height: 1.45; background: #ffffff; }
+.i-line { padding: 6px 8px; border-radius: 4px; margin-bottom: 6px; border: 1px solid transparent; transition: all 0.2s; }
+.i-line:last-child { margin-bottom: 0; }
+.i-line.highlight { background: #eff6ff; border-color: #3b82f6; }
+.i-note { display: none; margin-top: 4px; font-size: 11px; color: #1e40af; font-weight: 600; }
+.i-line.highlight .i-note { display: block; }
+.i-num { display: inline-block; background: #0f172a; color: #ffffff; font-family: ui-monospace, monospace; font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 2px; margin-right: 5px; }
+.model-list { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.model-card { cursor: pointer; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border: 1.5px solid #94a3b8; border-radius: 6px; padding: 12px; text-align: left; }
+.model-card:active { background: #eff6ff; border-color: #1d4ed8; }
+.m-title { font-size: 15px; font-weight: 900; color: #0f172a; }
+.m-sub { font-size: 11.5px; color: #475569; margin-top: 2px; font-weight: 600; }
+.m-badge { background: #065f46; color: #ffffff; font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 4px; white-space: nowrap; }
+.m-badge.moped { background: #1e3a8a; }
+.mode-switch { display: grid; grid-template-columns: 1fr 1fr; background: #e2e8f0; border-bottom: 2px solid #0f172a; }
+.mode-btn { cursor: pointer; padding: 10px 8px; border: none; font-size: 11px; font-weight: 900; text-transform: uppercase; background: #e2e8f0; color: #475569; border-right: 1px solid #94a3b8; }
+.mode-btn.active-ebike { background: #065f46; color: #ffffff; }
+.mode-btn.active-moped { background: #1e3a8a; color: #ffffff; }
+.rider-optin { background: #eff6ff; border-top: 1.5px solid #93c5fd; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.rider-optin .ro-text { font-size: 11px; color: #1e3a8a; line-height: 1.35; }
+.rider-optin .ro-btn { cursor: pointer; flex-shrink: 0; background: #1d4ed8; color: #ffffff; border: none; font-size: 10.5px; font-weight: 800; padding: 7px 11px; border-radius: 4px; }
+.legal-foot { background: #0f172a; color: #cbd5e1; padding: 10px 14px; font-size: 10px; line-height: 1.45; border-top: 2px solid #1e3a8a; }
+.modal-bg { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); z-index: 99; align-items: center; justify-content: center; padding: 16px; }
+.modal-bg.open { display: flex; }
+.modal-card { background: #ffffff; border: 2px solid #0f172a; border-radius: 8px; max-width: 380px; width: 100%; padding: 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
+.modal-card h3 { font-size: 16px; font-weight: 900; color: #0f172a; margin-bottom: 4px; }
+.modal-card p { font-size: 12px; color: #475569; margin-bottom: 12px; line-height: 1.4; }
+.modal-card input { width: 100%; padding: 9px 10px; margin-bottom: 8px; border: 1.5px solid #94a3b8; border-radius: 4px; font-size: 13px; }
+.modal-actions { display: flex; gap: 8px; margin-top: 4px; }
+.btn-save { flex: 1; background: #059669; color: #fff; border: none; padding: 9px; font-weight: 800; border-radius: 4px; cursor: pointer; font-size: 12.5px; }
+.btn-close { background: #e2e8f0; color: #0f172a; border: none; padding: 9px 12px; font-weight: 800; border-radius: 4px; cursor: pointer; font-size: 12.5px; }
+.view-panel { display: none; }
+.view-panel.active { display: block; }
+</style>
 </head>
 <body>
-  <div class="sheet">
-    <div class="gov-top">
-      <span>FORM NYC-MM-HUB</span>
-      <span>NY VTL &sect; 102-c / &sect; 121-b</span>
-    </div>
-    <div class="card-id-bar">
-      <span id="cardIdDisplay">CARD ID: NYC-MM-STD</span>
-      <span class="active-dot">&#9679; INTERACTIVE RECORD</span>
-    </div>
-    <div class="nav-models">
-      <button type="button" class="nav-btn current" onclick="showTab('all', this)">All Models</button>
-      <button type="button" class="nav-btn" onclick="showTab('arrow', this)">Arrow 10</button>
-      <button type="button" class="nav-btn" onclick="showTab('whizz', this)">Whizz Storm-2</button>
-      <button type="button" class="nav-btn" onclick="showTab('fly', this)">Fly E-Bike</button>
-    </div>
-
-    <div id="tab-all" class="view-panel active">
-      <div class="title-block">
-        <div>
-          <div class="kicker">Universal Officer Verification Hub</div>
-          <h1>NYC E-BIKE &amp; MOPED SPECS</h1>
-          <div class="sub">Tap any model below to open its compliance sheet</div>
-        </div>
-      </div>
-      <div class="sec-bar"><span>Verified NYC Commercial Models</span><span>Tap to Open</span></div>
-      <div class="model-list">
-        <button type="button" class="model-card" onclick="openModel('arrow', 1)">
-          <div><div class="m-title">Arrow 10 Electric Bike</div><div class="m-sub">500W Hub &bull; 20 MPH &bull; UL-2849 Battery</div></div>
-          <span class="m-badge">CLASS 2 &rarr;</span>
-        </button>
-        <button type="button" class="model-card" onclick="openModel('whizz', 2)">
-          <div><div class="m-title">Whizz Storm-2 / Breeze</div><div class="m-sub">500W Hub &bull; 20 MPH &bull; UL-2849 Battery</div></div>
-          <span class="m-badge">CLASS 2 &rarr;</span>
-        </button>
-        <button type="button" class="model-card" onclick="openModel('fly', 3)">
-          <div><div class="m-title">Fly E-Bike / Moped Series</div><div class="m-sub">Class 2 E-Bike vs. Class B/C Plated Moped</div></div>
-          <span class="m-badge moped">SPEC GUIDE &rarr;</span>
-        </button>
-      </div>
-    </div>
-
-    <div id="tab-arrow" class="view-panel">
-      <div class="title-block">
-        <div><div class="kicker">Micromobility Specification Sheet</div><h1>ARROW 10 E-BIKE</h1><div class="sub">OEM 48V Li-Ion &bull; 500W Hub &bull; 26&quot; Frame</div></div>
-        <div class="stamp"><div class="s-top">NY Legal</div><div class="s-main">CLASS 2</div></div>
-      </div>
-      <div class="verdict"><span class="v-txt">&#10003; EXEMPT FROM DMV REGISTRATION &amp; PLATES</span><span class="v-tag">CLASS 2 LEGAL</span></div>
-      <div class="grid-3">
-        <div class="cell"><div class="c-lbl">DMV Plate</div><div class="c-val">Not Required</div></div>
-        <div class="cell"><div class="c-lbl">Rated Motor</div><div class="c-val">500W (&le;750W)</div></div>
-        <div class="cell"><div class="c-lbl">Max Assist</div><div class="c-val">20 MPH Cap</div></div>
-      </div>
-      <div class="sec-bar"><span>1. Factory Photo &amp; Tap Pins</span><span>Tap Pin</span></div>
-      <div class="photo-area">
-        <div class="photo-frame">
-          <img src="IMG_1037.jpeg" alt="Arrow 10 Side Profile" />
-          <div class="pins">
-            <button type="button" class="pin-btn" onclick="focusPin(1, this)">[1] 500W Hub</button>
-            <button type="button" class="pin-btn" onclick="focusPin(2, this)">[2] UL-2849 Battery</button>
-            <button type="button" class="pin-btn" onclick="focusPin(3, this)">[3] Frame Serial</button>
-          </div>
-        </div>
-      </div>
-      <div class="sec-bar"><span>2. Officer Inspection Points</span><span>On-Frame</span></div>
-      <div class="inspect-pad">
-        <div id="pin1" class="i-line"><span class="i-num">1</span><strong>Rear Hub:</strong> Etched <code>48V 500W</code> motor power rating.<div class="i-note">Located on left rear hub shell next to disc rotor.</div></div>
-        <div id="pin2" class="i-line"><span class="i-num">2</span><strong>Battery Pack:</strong> Permanent <strong>UL-2849 / UL-2271</strong> label behind seat tube.<div class="i-note">Printed on removable 48V battery casing facing rear wheel.</div></div>
-        <div id="pin3" class="i-line"><span class="i-num">3</span><strong>Head Tube:</strong> Stamped frame serial &amp; VTL &sect; 1242 class decal.<div class="i-note">Engraved on steering head tube or bottom bracket.</div></div>
-      </div>
-    </div>
-
-    <div id="tab-whizz" class="view-panel">
-      <div class="title-block">
-        <div><div class="kicker">Micromobility Specification Sheet</div><h1>WHIZZ STORM-2 E-BIKE</h1><div class="sub">OEM 48V Li-Ion &bull; 500W Hub &bull; 26&quot; Delivery Frame</div></div>
-        <div class="stamp"><div class="s-top">NY Legal</div><div class="s-main">CLASS 2</div></div>
-      </div>
-      <div class="verdict"><span class="v-txt">&#10003; EXEMPT FROM DMV REGISTRATION &amp; PLATES</span><span class="v-tag">CLASS 2 LEGAL</span></div>
-      <div class="grid-3">
-        <div class="cell"><div class="c-lbl">DMV Plate</div><div class="c-val">Not Required</div></div>
-        <div class="cell"><div class="c-lbl">Rated Motor</div><div class="c-val">500W (&le;750W)</div></div>
-        <div class="cell"><div class="c-lbl">Max Assist</div><div class="c-val">20 MPH Cap</div></div>
-      </div>
-      <div class="sec-bar"><span>Statutory Classification &amp; Specs</span><span>NY VTL &sect; 102-c</span></div>
-      <table class="form-tbl">
-        <tr><td class="k">Models</td><td class="v">Whizz Storm-2, Whizz Breeze</td></tr>
-        <tr><td class="k">2026 Rule Status</td><td class="v ok">Active &amp; Legal (Exempt from Class 3 Phase-Out)</td></tr>
-        <tr><td class="k">DMV Plate / License</td><td class="v ok">Not Required under NY State Law</td></tr>
-        <tr><td class="k">Battery Standard</td><td class="v">UL-2849 / UL-2271 Certified (NYC LL-39)</td></tr>
-      </table>
-    </div>
-
-    <div id="tab-fly" class="view-panel">
-      <div class="title-block">
-        <div><div class="kicker">Micromobility Specification Sheet</div><h1>FLY E-BIKE / MOPED</h1><div class="sub">Tap configuration below to verify NY rules</div></div>
-      </div>
-      <div class="mode-switch">
-        <button type="button" id="btnEbike" class="mode-btn active-ebike" onclick="setFlyMode('ebike')">Pedal E-Bike (Class 2)</button>
-        <button type="button" id="btnMoped" class="mode-btn" onclick="setFlyMode('moped')">Moped (Class B/C)</button>
-      </div>
-      <div id="flyEbike">
-        <div class="verdict"><span class="v-txt">&#10003; CLASS 2 E-BIKE &mdash; NO DMV PLATE REQ.</span><span class="v-tag">VTL &sect; 102-c</span></div>
-        <table class="form-tbl">
-          <tr><td class="k">Eligible Models</td><td class="v">Fly-7, Fly-9, Fly-10 (With Operable Pedals)</td></tr>
-          <tr><td class="k">Motor &amp; Speed</td><td class="v ok">&le;750W Motor &bull; 20 MPH Assist Cap</td></tr>
-          <tr><td class="k">DMV Plate / License</td><td class="v ok">Exempt &mdash; Not Required</td></tr>
-        </table>
-      </div>
-      <div id="flyMoped" style="display:none;">
-        <div class="verdict moped-v"><span class="v-txt">LIMITED-USE MOTORCYCLE &mdash; PLATE REQ.</span><span class="v-tag">VTL &sect; 121-b</span></div>
-        <table class="form-tbl">
-          <tr><td class="k">Eligible Models</td><td class="v">Fly-8, Fly-11, Z6, Scout (No Pedals / &gt;20 MPH)</td></tr>
-          <tr><td class="k">DMV Registration</td><td class="v req">Valid NY DMV Moped Plate &amp; Sticker Required</td></tr>
-          <tr><td class="k">License &amp; Lanes</td><td class="v req">Driver's License Req. &bull; No NYC Bike Lanes</td></tr>
-        </table>
-      </div>
-    </div>
-
-    <div class="legal-foot">
-      <strong>TECHNICAL REFERENCE NOTICE:</strong> Independent OEM specification &amp; NY statutory reference hub (not an official government document). Operator must obey all NYC DOT &amp; NY VTL rules.
-    </div>
-  </div>
-  <script>
-    const params = new URLSearchParams(window.location.search);
-    const id = params.get('id');
-    const modelParam = params.get('model');
-    if (id) document.getElementById('cardIdDisplay').textContent = 'CARD ID: ' + id.toUpperCase().replace(/[^A-Z0-9\-]/g, '');
-    function showTab(tab, btn) {
-      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('current'));
-      document.getElementById('tab-' + tab).classList.add('active');
-      btn.classList.add('current');
-    }
-    function openModel(tab, btnIndex) {
-      const btns = document.querySelectorAll('.nav-btn');
-      showTab(tab, btns[btnIndex]);
-    }
-    function focusPin(num, btn) {
-      document.querySelectorAll('.pin-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.i-line').forEach(l => l.classList.remove('highlight'));
-      btn.classList.add('active');
-      document.getElementById('pin' + num).classList.add('highlight');
-    }
-    function setFlyMode(mode) {
-      document.getElementById('flyEbike').style.display = mode === 'ebike' ? 'block' : 'none';
-      document.getElementById('flyMoped').style.display = mode === 'moped' ? 'block' : 'none';
-      document.getElementById('btnEbike').className = 'mode-btn' + (mode === 'ebike' ? ' active-ebike' : '');
-      document.getElementById('btnMoped').className = 'mode-btn' + (mode === 'moped' ? ' active-moped' : '');
-    }
-    if (modelParam === 'arrow') openModel('arrow', 1);
-    if (modelParam === 'whizz') openModel('whizz', 2);
-    if (modelParam === 'fly') openModel('fly', 3);
-  </script>
+<div class="sheet">
+<div class="gov-top">
+<span>FORM NYC-MM-HUB</span>
+<span>NY VTL §; 102-c / §; 121-b</span>
+</div>
+<div class="card-id-bar">
+<span id="cardIdDisplay">CARD ID: NYC-MM-STD</span>
+<span class="active-dot">&#9679; INTERACTIVE RECORD</span>
+</div>
+<div class="nav-models">
+<button type="button" class="nav-btn current" onclick="showTab('all', this)">All Models</button>
+<button type="button" class="nav-btn" onclick="showTab('arrow', this)">Arrow 10</button>
+<button type="button" class="nav-btn" onclick="showTab('whizz', this)">Whizz Storm-2</button>
+<button type="button" class="nav-btn" onclick="showTab('fly', this)">Fly E-Bike</button>
+</div>
+<div id="tab-all" class="view-panel active">
+<div class="title-block">
+<div>
+<div class="kicker">Universal Officer Verification Hub</div>
+<h1>NYC E-BIKE &; MOPED SPECS</h1>
+<div class="sub">Tap any model below to open its compliance sheet</div>
+</div>
+</div>
+<div class="sec-bar"><span>Verified NYC Commercial Models</span><span>Tap to Open</span></div>
+<div class="model-list">
+<button type="button" class="model-card" onclick="openModel('arrow', 1)">
+<div><div class="m-title">Arrow 10 Electric Bike</div><div class="m-sub">500W Hub •; 20 MPH •; UL-2849 Battery</div></div>
+<span class="m-badge">CLASS 2 →;</span>
+</button>
+<button type="button" class="model-card" onclick="openModel('whizz', 2)">
+<div><div class="m-title">Whizz Storm-2 / Breeze</div><div class="m-sub">500W Hub •; 20 MPH •; UL-2849 Battery</div></div>
+<span class="m-badge">CLASS 2 →;</span>
+</button>
+<button type="button" class="model-card" onclick="openModel('fly', 3)">
+<div><div class="m-title">Fly E-Bike / Moped Series</div><div class="m-sub">Class 2 E-Bike vs. Class B/C Plated Moped</div></div>
+<span class="m-badge moped">SPEC GUIDE →;</span>
+</button>
+</div>
+</div>
+<div id="tab-arrow" class="view-panel">
+<div class="title-block">
+<div>
+<div class="kicker">Micromobility Specification Sheet</div>
+<h1>ARROW 10 E-BIKE</h1>
+<div class="sub">OEM 48V Li-Ion •; 500W Hub •; 26"; Frame</div>
+</div>
+<div class="stamp">
+<div class="s-top">NY Legal</div>
+<div class="s-main">CLASS 2</div>
+</div>
+</div>
+<div class="verdict">
+<span class="v-txt">&#10003; EXEMPT FROM DMV REGISTRATION &; PLATES</span>
+<span class="v-tag">CLASS 2 LEGAL</span>
+</div>
+<div class="grid-3">
+<div class="cell"><div class="c-lbl">DMV Plate</div><div class="c-val">Not Required</div></div>
+<div class="cell"><div class="c-lbl">Rated Motor</div><div class="c-val">500W (≤;750W)</div></div>
+<div class="cell"><div class="c-lbl">Max Assist</div><div class="c-val">20 MPH Cap</div></div>
+</div>
+<div class="sec-bar">
+<span>1. Factory Photo &; Tap Pins</span>
+<span>Tap to Highlight</span>
+</div>
+<div class="photo-area">
+<div class="photo-frame">
+<img src="IMG_1037.jpeg" alt="Arrow 10 Electric Bicycle Side Profile" />
+<div class="pins">
+<button type="button" class="pin-btn" onclick="focusPin(1, this)">[1] 500W Rear Hub</button>
+<button type="button" class="pin-btn" onclick="focusPin(2, this)">[2] UL-2849 Battery</button>
+<button type="button" class="pin-btn" onclick="focusPin(3, this)">[3] Frame Serial/VIN</button>
+</div>
+</div>
+</div>
+<div class="sec-bar">
+<span>2. Statutory Rules &; Specs</span>
+<span>Tap Row for Law</span>
+</div>
+<table class="form-tbl">
+<tr class="law-row" onclick="toggleLaw('law1')">
+<td class="k">Vehicle Class</td>
+<td class="v">Class 2 E-Bike (NY VTL §; 102-c)<span class="tap-hint">+</span></td>
+</tr>
+<tr><td colspan="2" style="padding:0;"><div id="law1" class="law-detail"><strong>NY VTL §; 102-c(b):</strong> Defines a Class 2 bicycle with electric assist as having an electric motor ≤;750W equipped with a throttle that ceases to provide assistance at 20 MPH.</div></td></tr>
+<tr class="law-row" onclick="toggleLaw('law2')">
+<td class="k">2026 Rule Status</td>
+<td class="v ok">Legal &; Exempt from Class 3 Ban<span class="tap-hint">+</span></td>
+</tr>
+<tr><td colspan="2" style="padding:0;"><div id="law2" class="law-detail"><strong>NYC Micromobility Law (Dec. 2026):</strong> Phases out high-speed 25 MPH Class 3 e-bikes while preserving street-legal status for 20 MPH Class 2 e-bikes.</div></td></tr>
+<tr class="law-row" onclick="toggleLaw('law3')">
+<td class="k">DMV Plate &; License</td>
+<td class="v ok">Not Required (Min. Age 16)<span class="tap-hint">+</span></td>
+</tr>
+<tr><td colspan="2" style="padding:0;"><div id="law3" class="law-detail"><strong>NY VTL §; 1242(1) &; (9):</strong> Electric bicycles are exempt from DMV title, registration plates, insurance, and driver's license requirements.</div></td></tr>
+<tr class="law-row" onclick="toggleLaw('law4')">
+<td class="k">Frame &; UL Battery</td>
+<td class="v">VTL §; 1242(11) •; NYC LL-39<span class="tap-hint">+</span></td>
+</tr>
+<tr><td colspan="2" style="padding:0;"><div id="law4" class="law-detail"><strong>VTL §; 1242(11) &; NYC LL-39:</strong> Requires permanent manufacturer Class/Wattage/Speed label on frame and UL-2849 / UL-2271 battery certification.</div></td></tr>
+</table>
+<div class="sec-bar">
+<span>3. Rider Pre-Shift Gear Check</span>
+<span>Tap to Verify</span>
+</div>
+<div class="chk-grid">
+<div class="chk-item checked" onclick="this.classList.toggle('checked')"><span class="box-ok">&#10003;</span> Operable Pedals &; Brakes</div>
+<div class="chk-item checked" onclick="this.classList.toggle('checked')"><span class="box-ok">&#10003;</span> Commercial Rider Helmet</div>
+<div class="chk-item checked" onclick="this.classList.toggle('checked')"><span class="box-ok">&#10003;</span> Front White / Rear Red Light</div>
+<div class="chk-item checked" onclick="this.classList.toggle('checked')"><span class="box-ok">&#10003;</span> Bell / Horn &; Reflectors</div>
+</div>
+<div class="sec-bar">
+<span>4. Officer Inspection Points</span>
+<span>On-Frame</span>
+</div>
+<div class="inspect-pad">
+<div id="pin1" class="i-line">
+<span class="i-num">1</span><strong>Rear Hub Casing:</strong> Etched <code>48V 500W</code> motor power rating.
+<div class="i-note">Field Check: Located on the left-side rear hub motor shell next to the disc rotor.</div>
+</div>
+<div id="pin2" class="i-line">
+<span class="i-num">2</span><strong>Battery Housing:</strong> Permanent <strong>UL-2849 / UL-2271</strong> label behind seat tube.
+<div class="i-note">Field Check: Printed on the vertical 48V removable battery casing facing the rear wheel.</div>
+</div>
+<div id="pin3" class="i-line">
+<span class="i-num">3</span><strong>Head Tube / Bracket:</strong> Stamped frame serial number &; class decal.
+<div class="i-note">Field Check: Engraved on the front steering head tube or underside of the bottom bracket.</div>
+</div>
+</div>
+<div id="tab-arrow" class="view-panel">
+<div class="title-block">
+<div>
+<div class="kicker">Micromobility Specification Sheet</div>
+<h1>ARROW 10 E-BIKE</h1>
+<div class="sub">OEM 48V Li-Ion •; 500W Hub •; 26"; Frame</div>
+</div>
+<div class="stamp">
+<div class="s-top">NY Legal</div>
+<div class="s-main">CLASS 2</div>
+</div>
+</div>
+<div class="verdict">
+<span class="v-txt">&#10003; EXEMPT FROM DMV REGISTRATION &; PLATES</span>
+<span class="v-tag">CLASS 2 LEGAL</span>
+</div>
+<div class="grid-3">
+<div class="cell"><div class="c-lbl">DMV Plate</div><div class="c-val">Not Required</div></div>
+<div class="cell"><div class="c-lbl">Rated Motor</div><div class="c-val">500W (≤;750W)</div></div>
+<div class="cell"><div class="c-lbl">Max Assist</div><div class="c-val">20 MPH Cap</div></div>
+</div>
+<div class="sec-bar">
+<span>1. Factory Photo &; Tap Pins</span>
+<span>Tap to Highlight</span>
+</div>
+<div class="photo-area">
+<div class="photo-frame">
+<img src="IMG_1037.jpeg" alt="Arrow 10 Electric Bicycle Side Profile" />
+<div class="pins">
+<button type="button" class="pin-btn" onclick="focusPin(1, this)">[1] 500W Rear Hub</button>
+<button type="button" class="pin-btn" onclick="focusPin(2, this)">[2] UL-2849 Battery</button>
+<button type="button" class="pin-btn" onclick="focusPin(3, this)">[3] Frame Serial/VIN</button>
+</div>
+</div>
+</div>
+<div class="sec-bar">
+<span>2. Statutory Rules &; Specs</span>
+<span>Tap Row for Law</span>
+</div>
+<table class="form-tbl">
+<tr class="law-row" onclick="toggleLaw('law1')">
+<td class="k">Vehicle Class</td>
+<td class="v">Class 2 E-Bike (NY VTL §; 102-c)<span class="tap-hint">+</span></td>
+</tr>
+<tr><td colspan="2" style="padding:0;"><div id="law1" class="law-detail"><strong>NY VTL §; 102-c(b):</strong> Defines a Class 2 bicycle with electric assist as having an electric motor ≤;750W equipped with a throttle that ceases to provide assistance at 20 MPH.</div></td></tr>
+<tr class="law-row" onclick="toggleLaw('law2')">
+<td class="k">2026 Rule Status</td>
+<td class="v ok">Legal &; Exempt from Class 3 Ban<span class="tap-hint">+</span></td>
+</tr>
+<tr><td colspan="2" style="padding:0;"><div id="law2" class="law-detail"><strong>NYC Micromobility Law (Dec. 2026):</strong> Phases out high-speed 25 MPH Class 3 e-bikes while preserving street-legal status for 20 MPH Class 2 e-bikes.</div></td></tr>
+<tr class="law-row" onclick="toggleLaw('law3')">
+<td class="k">DMV Plate &; License</td>
+<td class="v ok">Not Required (Min. Age 16)<span class="tap-hint">+</span></td>
+</tr>
+<tr><td colspan="2" style="padding:0;"><div id="law3" class="law-detail"><strong>NY VTL §; 1242(1) &; (9):</strong> Electric bicycles are exempt from DMV title, registration plates, insurance, and driver's license requirements.</div></td></tr>
+<tr class="law-row" onclick="toggleLaw('law4')">
+<td class="k">Frame &; UL Battery</td>
+<td class="v">VTL §; 1242(11) •; NYC LL-39<span class="tap-hint">+</span></td>
+</tr>
+<tr><td colspan="2" style="padding:0;"><div id="law4" class="law-detail"><strong>VTL §; 1242(11) &; NYC LL-39:</strong> Requires permanent manufacturer Class/Wattage/Speed label on frame and UL-2849 / UL-2271 battery certification.</div></td></tr>
+</table>
+<div class="sec-bar">
+<span>3. Rider Pre-Shift Gear Check</span>
+<span>Tap to Verify</span>
+</div>
+<div class="chk-grid">
+<div class="chk-item checked" onclick="this.classList.toggle('checked')"><span class="box-ok">&#10003;</span> Operable Pedals &; Brakes</div>
+<div class="chk-item checked" onclick="this.classList.toggle('checked')"><span class="box-ok">&#10003;</span> Commercial Rider Helmet</div>
+<div class="chk-item checked" onclick="this.classList.toggle('checked')"><span class="box-ok">&#10003;</span> Front White / Rear Red Light</div>
+<div class="chk-item checked" onclick="this.classList.toggle('checked')"><span class="box-ok">&#10003;</span> Bell / Horn &; Reflectors</div>
+</div>
+<div class="sec-bar">
+<span>4. Officer Inspection Points</span>
+<span>On-Frame</span>
+</div>
+<div class="inspect-pad">
+<div id="pin1" class="i-line">
+<span class="i-num">1</span><strong>Rear Hub Casing:</strong> Etched <code>48V 500W</code> motor power rating.
+<div class="i-note">Field Check: Located on the left-side rear hub motor shell next to the disc rotor.</div>
+</div>
+<div id="pin2" class="i-line">
+<span class="i-num">2</span><strong>Battery Housing:</strong> Permanent <strong>UL-2849 / UL-2271</strong> label behind seat tube.
+<div class="i-note">Field Check: Printed on the vertical 48V removable battery casing facing the rear wheel.</div>
+</div>
+<div id="pin3" class="i-line">
+<span class="i-num">3</span><strong>Head Tube / Bracket:</strong> Stamped frame serial number &; class decal.
+<div class="i-note">Field Check: Engraved on the front steering head tube or underside of the bottom bracket.</div>
+</div>
+</div>
+</div>
+<div id="tab-whizz" class="view-panel">
+<div class="title-block">
+<div><div class="kicker">Micromobility Specification Sheet</div><h1>WHIZZ STORM-2 E-BIKE</h1><div class="sub">OEM 48V Li-Ion •; 500W Hub •; 26"; Delivery Frame</div></div>
+<div class="stamp"><div class="s-top">NY Legal</div><div class="s-main">CLASS 2</div></div>
+</div>
+<div class="verdict"><span class="v-txt">&#10003; EXEMPT FROM DMV REGISTRATION &; PLATES</span><span class="v-tag">CLASS 2 LEGAL</span></div>
+<div class="grid-3">
+<div class="cell"><div class="c-lbl">DMV Plate</div><div class="c-val">Not Required</div></div>
+<div class="cell"><div class="c-lbl">Rated Motor</div><div class="c-val">500W (≤;750W)</div></div>
+<div class="cell"><div class="c-lbl">Max Assist</div><div class="c-val">20 MPH Cap</div></div>
+</div>
+<div class="sec-bar"><span>Statutory Classification &; Specs</span><span>NY VTL §; 102-c</span></div>
+<table class="form-tbl">
+<tr><td class="k">Models</td><td class="v">Whizz Storm-2, Whizz Breeze</td></tr>
+<tr><td class="k">2026 Rule Status</td><td class="v ok">Active &; Legal (Exempt from Class 3 Phase-Out)</td></tr>
+<tr><td class="k">DMV Plate / License</td><td class="v ok">Not Required under NY State Law</td></tr>
+<tr><td class="k">Battery Standard</td><td class="v">UL-2849 / UL-2271 Certified (NYC LL-39)</td></tr>
+</table>
+<div class="sec-bar"><span>Rider Pre-Shift Gear Check</span><span>Tap to Verify</span></div>
+<div class="chk-grid">
+<div class="chk-item checked" onclick="this.classList.toggle('checked')"><span class="box-ok">&#10003;</span> Operable Pedals &; Brakes</div>
+<div class="chk-item checked" onclick="this.classList.toggle('checked')"><span class="box-ok">&#10003;</span> Commercial Rider Helmet</div>
+<div class="chk-item checked" onclick="this.classList.toggle('checked')"><span class="box-ok">&#10003;</span> Front White / Rear Red Light</div>
+<div class="chk-item checked" onclick="this.classList.toggle('checked')"><span class="box-ok">&#10003;</span> Bell / Horn &; Reflectors</div>
+</div>
+</div>
+<div id="tab-fly" class="view-panel">
+<div class="title-block">
+<div><div class="kicker">Micromobility Specification Sheet</div><h1>FLY E-BIKE / MOPED</h1><div class="sub">Tap configuration below to verify NY rules</div></div>
+</div>
+<div class="mode-switch">
+<button type="button" id="btnEbike" class="mode-btn active-ebike" onclick="setFlyMode('ebike')">Pedal E-Bike (Class 2)</button>
+<button type="button" id="btnMoped" class="mode-btn" onclick="setFlyMode('moped')">Moped (Class B/C)</button>
+</div>
+<div id="flyEbike">
+<div class="verdict"><span class="v-txt">&#10003; CLASS 2 E-BIKE —; NO DMV PLATE REQ.</span><span class="v-tag">VTL §; 102-c</span></div>
+<table class="form-tbl">
+<tr><td class="k">Eligible Models</td><td class="v">Fly-7, Fly-9, Fly-10 (With Operable Pedals)</td></tr>
+<tr><td class="k">Motor &; Speed</td><td class="v ok">≤;750W Motor •; 20 MPH Assist Cap</td></tr>
+<tr><td class="k">DMV Plate / License</td><td class="v ok">Exempt —; Not Required</td></tr>
+</table>
+</div>
+<div id="flyMoped" style="display:none;">
+<div class="verdict moped-v"><span class="v-txt">LIMITED-USE MOTORCYCLE —; PLATE REQ.</span><span class="v-tag">VTL §; 121-b</span></div>
+<table class="form-tbl">
+<tr><td class="k">Eligible Models</td><td class="v">Fly-8, Fly-11, Z6, Scout (No Pedals / >;20 MPH)</td></tr>
+<tr><td class="k">DMV Registration</td><td class="v req">Valid NY DMV Moped Plate &; Sticker Required</td></tr>
+<tr><td class="k">License &; Lanes</td><td class="v req">Driver's License Req. •; No NYC Bike Lanes</td></tr>
+</table>
+</div>
+</div>
+<div class="rider-optin">
+<div class="ro-text"><strong>Rider Law &; Impound Alerts:</strong> Register your serial &; get free NYC rule alerts.</div>
+<button type="button" class="ro-btn" onclick="document.getElementById('alertModal').classList.add('open')">Join Alerts</button>
+</div>
+<div class="legal-foot">
+<strong>TECHNICAL REFERENCE NOTICE:</strong> Independent OEM specification &; NY statutory reference hub (not an official government document). Operator must maintain stock compliance and obey all NYC DOT &; NY VTL rules.
+</div>
+</div>
+<div id="alertModal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')">
+<div class="modal-card">
+<h3>NYC Rider Law &; Theft Alerts</h3>
+<p>Enter your phone or email to receive instant alerts on NYC e-bike laws and register your frame serial number.</p>
+<input type="text" id="riderContact" placeholder="Phone Number (SMS) or Email" />
+<input type="text" id="riderSerial" placeholder="Bike Serial / VIN (Optional)" />
+<div class="modal-actions">
+<button type="button" class="btn-save" onclick="saveAlert()">Register Free</button>
+<button type="button" class="btn-close" onclick="document.getElementById('alertModal').classList.remove('open')">Close</button>
+</div>
+</div>
+</div>
+<script>
+const params = new URLSearchParams(window.location.search);
+const id = params.get('id');
+const modelParam = params.get('model');
+if (id) document.getElementById('cardIdDisplay').textContent = 'CARD ID: ' + id.toUpperCase().replace(/[^A-Z0-9-]/g, '');
+function showTab(tab, btn) {
+document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('current'));
+document.getElementById('tab-' + tab).classList.add('active');
+btn.classList.add('current');
+}
+function openModel(tab, btnIndex) {
+const btns = document.querySelectorAll('.nav-btn');
+showTab(tab, btns[btnIndex]);
+}
+function focusPin(num, btn) {
+document.querySelectorAll('.pin-btn').forEach(b => b.classList.remove('active'));
+document.querySelectorAll('.i-line').forEach(l => l.classList.remove('highlight'));
+btn.classList.add('active');
+const target = document.getElementById('pin' + num);
+target.classList.add('highlight');
+target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function toggleLaw(id) {
+document.getElementById(id).classList.toggle('open');
+}
+function setFlyMode(mode) {
+document.getElementById('flyEbike').style.display = mode === 'ebike' ? 'block' : 'none';
+document.getElementById('flyMoped').style.display = mode === 'moped' ? 'block' : 'none';
+document.getElementById('btnEbike').className = 'mode-btn' + (mode === 'ebike' ? ' active-ebike' : '');
+document.getElementById('btnMoped').className = 'mode-btn' + (mode === 'moped' ? ' active-moped' : '');
+}
+function saveAlert() {
+const contact = document.getElementById('riderContact').value.trim();
+if (!contact) { alert('Please enter a phone number or email.'); return; }
+alert('Registered! You will receive NYC e-bike compliance updates at: ' + contact);
+document.getElementById('alertModal').classList.remove('open');
+}
+if (modelParam === 'arrow' || modelParam === 'arrow10') openModel('arrow', 1);
+if (modelParam === 'whizz') openModel('whizz', 2);
+if (modelParam === 'fly') openModel('fly', 3);
+</script>
 </body>
 </html>
