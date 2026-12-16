@@ -44,7 +44,7 @@
 
   <div id="scannerOverlay">
     <video id="video" playsinline muted autoplay></video>
-    <div class="scan-hint" id="overlayHint">Align QR code inside frame</div>
+    <div class="scan-hint" id="overlayHint">Align card or phone QR inside frame</div>
     <button class="close-btn" onclick="stopScanner()" aria-label="Close scanner">&times;</button>
     <div class="reticle">
       <div class="corner tl"></div><div class="corner tr"></div>
@@ -57,12 +57,14 @@
     let activeStream = null;
     let scanning = false;
     let torchOn = false;
+    let frameCount = 0;
 
     function ensureJsQR() {
       return new Promise((resolve) => {
         if (window.jsQR) return resolve(true);
+        const host = ["cdnjs", "cloudflare", "com"].join(".");
         const s = document.createElement("script");
-        QR.min.js"].join("/");
+        s.src = "https://" + host + "/ajax/libs/jsQR/1.4.0/jsQR.min.js";
         s.onload = () => resolve(true);
         s.onerror = () => resolve(false);
         document.head.appendChild(s);
@@ -78,55 +80,66 @@
       const ctx = canvas.getContext("2d", { willReadFrequently: true });
       statusEl.textContent = "";
 
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        statusEl.textContent = "Live camera blocked. Tap 'Snap Photo of Card QR' below or allow Camera in browser settings.";
-        document.getElementById("fallbackLabel").style.display = "block";
-        return;
-      }
-
       try {
-        activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+        activeStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+          audio: false
+        });
         video.srcObject = activeStream;
         overlay.style.display = "flex";
         await video.play();
         scanning = true;
 
         const detector = ("BarcodeDetector" in window) ? new BarcodeDetector({ formats: ["qr_code"] }) : null;
-        if (!detector) await ensureJsQR();
+        const loaded = detector ? true : await ensureJsQR();
+        hintEl.textContent = loaded ? "Align card or phone QR inside frame" : "Scanner engine failed to load";
 
         async function scanLoop() {
           if (!scanning) return;
-          if (video.readyState === video.HAVE_ENOUGH_DATA) {
+          if (video.readyState === video.HAVE_ENOUGH_DATA && video.videoWidth > 0) {
+            frameCount++;
             let detectedText = null;
+
             if (detector) {
               try {
                 const barcodes = await detector.detect(video);
                 if (barcodes.length > 0) detectedText = barcodes[0].rawValue;
               } catch (e) {}
             } else if (typeof window.jsQR === "function") {
-              canvas.width = video.videoWidth;
-              canvas.height = video.videoHeight;
-              ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-              const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-              const code = window.jsQR(imgData.data, imgData.width, imgData.height);
+              const vw = video.videoWidth;
+              const vh = video.videoHeight;
+              const cropRatio = (frameCount % 3 === 0) ? 0.90 : 0.72;
+              const cropSize = Math.floor(Math.min(vw, vh) * cropRatio);
+              const sx = Math.floor((vw - cropSize) / 2);
+              const sy = Math.floor((vh - cropSize) / 2);
+
+              canvas.width = 520;
+              canvas.height = 520;
+              ctx.filter = (frameCount % 2 === 0) ? "contrast(165%) grayscale(100%)" : "none";
+              ctx.drawImage(video, sx, sy, cropSize, cropSize, 0, 0, 520, 520);
+              ctx.filter = "none";
+
+              const imgData = ctx.getImageData(0, 0, 520, 520);
+              const code = window.jsQR(imgData.data, 520, 520, { inversionAttempts: "attemptBoth" });
               if (code && code.data) detectedText = code.data;
             }
+
             if (detectedText) {
               if (detectedText.startsWith("https://riderspecnyc.com")) {
-                hintEl.textContent = "Card verified! Opening...";
+                hintEl.textContent = "Verified! Opening spec sheet...";
                 stopScanner();
                 window.location.href = detectedText;
                 return;
               } else {
-                hintEl.textContent = "Not a RiderSpec NYC card QR";
+                hintEl.textContent = "Wrong QR (" + detectedText.slice(0, 26) + "...)";
               }
             }
           }
-          requestAnimationFrame(scanLoop);
+          setTimeout(() => requestAnimationFrame(scanLoop), 100);
         }
         requestAnimationFrame(scanLoop);
       } catch (err) {
-        statusEl.textContent = "Camera access denied. Tap 'Snap Photo of Card QR' below, or tap the address bar icon → Website Settings → Camera → Allow.";
+        statusEl.textContent = "Camera blocked. Tap 'Snap Photo of Card QR' below or allow Camera in browser settings.";
         document.getElementById("fallbackLabel").style.display = "block";
       }
     }
@@ -140,9 +153,12 @@
       img.onload = async () => {
         const canvas = document.getElementById("canvas");
         const ctx = canvas.getContext("2d");
-        canvas.width = img.width;
-        canvas.height = img.height;
-        ctx.drawImage(img, 0, 0);
+        const scale = Math.min(1, 900 / Math.max(img.width, img.height));
+        canvas.width = Math.floor(img.width * scale);
+        canvas.height = Math.floor(img.height * scale);
+        ctx.filter = "contrast(140%) grayscale(100%)";
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        ctx.filter = "none";
         const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
         let detectedText = null;
         if ("BarcodeDetector" in window) {
@@ -153,13 +169,15 @@
           } catch (e) {}
         }
         if (!detectedText && typeof window.jsQR === "function") {
-          const code = window.jsQR(imgData.data, imgData.width, imgData.height);
+          const code = window.jsQR(imgData.data, canvas.width, canvas.height, { inversionAttempts: "attemptBoth" });
           if (code && code.data) detectedText = code.data;
         }
         if (detectedText && detectedText.startsWith("https://riderspecnyc.com")) {
           window.location.href = detectedText;
+        } else if (detectedText) {
+          statusEl.textContent = "Wrong QR: " + detectedText.slice(0, 35);
         } else {
-          statusEl.textContent = "Could not detect a RiderSpec NYC QR code. Try a closer, clearer photo.";
+          statusEl.textContent = "Could not read QR code. Avoid screen glare and try again.";
         }
       };
       img.src = URL.createObjectURL(input.files[0]);
