@@ -4,22 +4,63 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RiderSpec NYC — Micromobility Verification</title>
+  <script src="https://unpkg.com"></script>
   <style>
     body { margin: 0; padding: 16px; background: #cbd5e1; color: #0f172a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    .card { max-width: 440px; margin: 32px auto; background: #ffffff; border: 2px solid #0f172a; border-radius: 8px; padding: 24px 18px; text-align: center; box-shadow: 0 8px 24px rgba(15,23,42,0.16); }
+    .card { max-width: 440px; margin: 28px auto; background: #ffffff; border: 2px solid #0f172a; border-radius: 8px; padding: 24px 18px; text-align: center; box-shadow: 0 8px 24px rgba(15,23,42,0.16); }
     .kicker { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #1e3a8a; text-transform: uppercase; }
     h1 { font-size: 22px; font-weight: 900; margin: 8px 0 10px; }
     p { font-size: 13px; color: #475569; line-height: 1.5; margin-bottom: 18px; }
-    .btn { display: inline-block; background: #1d4ed8; color: #ffffff; text-decoration: none; font-size: 13px; font-weight: 800; padding: 11px 18px; border-radius: 5px; }
+    .btn { display: block; width: 100%; box-sizing: border-box; background: #1d4ed8; color: #ffffff; text-decoration: none; border: none; font-size: 14px; font-weight: 800; padding: 12px 18px; border-radius: 6px; cursor: pointer; margin-bottom: 10px; }
+    .btn-secondary { background: #0f172a; }
+    #reader { width: 100%; margin: 14px 0; border-radius: 6px; overflow: hidden; display: none; }
+    #status { font-size: 12px; font-weight: 700; color: #1e3a8a; margin-top: 8px; }
   </style>
 </head>
 <body>
   <div class="card">
     <div class="kicker">RiderSpec NYC Verification Portal</div>
     <h1>SCAN YOUR WALLET CARD</h1>
-    <p>Tap your physical <strong>RiderSpec NYC</strong> NFC card to the top of your phone or scan the QR code on your card to open your vehicle's OEM &amp; NY VTL compliance sheet.</p>
-    <a class="btn" href="https://google.com" target="_blank">Order Card / Join Rider Alerts &rarr;</a>
+    <p>Hold your <strong>RiderSpec NYC</strong> NFC card to the top edge of your phone, or tap below to scan your card's QR code.</p>
+
+    <button class="btn" id="scanBtn" onclick="startScanner()">Scan Card QR Code</button>
+    <div id="reader"></div>
+    <div id="status"></div>
+
+    <a class="btn btn-secondary" href="https://riderspecnyc.com" target="_blank" rel="noopener">Order Wallet Card / Join Alerts &rarr;</a>
   </div>
+
+  <script>
+    let qrScanner = null;
+
+    function startScanner() {
+      const readerEl = document.getElementById("reader");
+      const statusEl = document.getElementById("status");
+      const btn = document.getElementById("scanBtn");
+
+      readerEl.style.display = "block";
+      btn.style.display = "none";
+      statusEl.textContent = "Point camera at the QR code on the back of your card...";
+
+      qrScanner = new Html5Qrcode("reader");
+      qrScanner.start(
+        { facingMode: "environment" },
+        { fps: 10, qrbox: { width: 220, height: 220 } },
+        (decodedText) => {
+          if (decodedText.startsWith("https://riderspecnyc.com")) {
+            statusEl.textContent = "Card verified! Opening spec sheet...";
+            qrScanner.stop().then(() => {
+              window.location.href = decodedText;
+            });
+          } else {
+            statusEl.textContent = "Not a valid RiderSpec NYC card QR.";
+          }
+        },
+        () => {}
+      ).catch(() => {
+        statusEl.textContent = "Camera blocked. Use your phone's built-in Camera app to scan the QR code.";
+      });
+    }
+  </script>
 </body>
 </html>
-
