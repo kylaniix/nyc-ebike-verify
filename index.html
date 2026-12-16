@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>RiderSpec NYC — Micromobility Verification</title>
+  <script src="jsQR.js"></script>
   <style>
     body { margin: 0; padding: 16px; background: #cbd5e1; color: #0f172a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     .card { max-width: 440px; margin: 28px auto; background: #ffffff; border: 2px solid #0f172a; border-radius: 8px; padding: 24px 18px; text-align: center; box-shadow: 0 8px 24px rgba(15,23,42,0.16); }
@@ -12,7 +13,6 @@
     p { font-size: 13px; color: #475569; line-height: 1.5; margin-bottom: 18px; }
     .btn { display: block; width: 100%; box-sizing: border-box; background: #1d4ed8; color: #ffffff; text-decoration: none; border: none; font-size: 14px; font-weight: 800; padding: 12px 18px; border-radius: 6px; cursor: pointer; margin-bottom: 10px; }
     .btn-secondary { background: #0f172a; }
-    .btn-fallback { background: #0369a1; display: none; }
     #status { font-size: 12px; font-weight: 700; color: #dc2626; margin: 8px 0 12px; }
     #scannerOverlay { display: none; position: fixed; inset: 0; background: #000; z-index: 9999; flex-direction: column; align-items: center; justify-content: center; }
     #video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -34,14 +34,13 @@
     <h1>SCAN YOUR WALLET CARD</h1>
     <p>Hold your <strong>RiderSpec NYC</strong> NFC card to the top edge of your phone, or tap below to scan your card's QR code.</p>
     <button type="button" class="btn" id="scanBtn">Scan Card QR Code</button>
-    <label class="btn btn-fallback" id="fallbackLabel">Snap Photo of Card QR<input type="file" id="qrFileInput" accept="image/*" capture="environment" style="display:none;" /></label>
     <div id="status"></div>
     <a class="btn btn-secondary" href="YOUR_STRIPE_LINK_HERE" target="_blank" rel="noopener">Order Wallet Card &rarr;</a>
   </div>
 
   <div id="scannerOverlay">
     <video id="video" playsinline muted autoplay></video>
-    <div class="scan-hint" id="overlayHint">Align card or phone QR inside frame</div>
+    <div class="scan-hint" id="overlayHint">Starting scanner...</div>
     <button type="button" class="close-btn" id="closeBtn">&times;</button>
     <div class="reticle"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div></div>
     <button type="button" class="torch-btn" id="torchBtn">&#128294;</button>
@@ -49,18 +48,7 @@
   <canvas id="canvas" style="display:none;"></canvas>
 
   <script>
-    let stream = null, scanning = false, torchOn = false, tick = 0;
-
-    function loadQR() {
-      return new Promise(res => {
-        if (window.jsQR) return res(true);
-        const s = document.createElement("script");
-        s.src = "https://" + ["cdnjs", "cloudflare", "com"].join(".") + "/ajax/libs/jsQR/1.4.0/jsQR.min.js";
-        s.onload = () => res(true);
-        s.onerror = () => res(false);
-        document.head.appendChild(s);
-      });
-    }
+    let stream = null, scanning = false, torchOn = false;
 
     function stopScan() {
       scanning = false; torchOn = false;
@@ -87,44 +75,38 @@
       const video = document.getElementById("video");
       const canvas = document.getElementById("canvas");
       const ctx = canvas.getContext("2d", { willReadFrequently: true });
-      status.textContent = "Starting camera...";
+
+      if (typeof window.jsQR !== "function") {
+        status.textContent = "Error: jsQR.js failed to load.";
+        return;
+      }
 
       try {
-        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
         status.textContent = "";
         video.srcObject = stream;
         overlay.style.display = "flex";
         await video.play();
         scanning = true;
+        hint.textContent = "Scanner ready — align QR inside frame";
 
-        const det = ("BarcodeDetector" in window) ? new BarcodeDetector({ formats: ["qr_code"] }) : null;
-        if (!det) await loadQR();
-
-        const loop = async () => {
+        const loop = () => {
           if (!scanning) return;
           if (video.readyState === video.HAVE_ENOUGH_DATA && video.videoWidth > 0) {
-            tick++;
-            let codeText = null;
-            if (det) {
-              try { const res = await det.detect(video); if (res.length) codeText = res[0].rawValue; } catch (e) {}
-            } else if (window.jsQR) {
-              const vw = video.videoWidth, vh = video.videoHeight;
-              const size = Math.floor(Math.min(vw, vh) * (tick % 3 === 0 ? 0.9 : 0.72));
-              canvas.width = 520; canvas.height = 520;
-              ctx.filter = (tick % 2 === 0) ? "contrast(165%) grayscale(100%)" : "none";
-              ctx.drawImage(video, Math.floor((vw - size) / 2), Math.floor((vh - size) / 2), size, size, 0, 0, 520, 520);
-              ctx.filter = "none";
-              const c = window.jsQR(ctx.getImageData(0, 0, 520, 520).data, 520, 520, { inversionAttempts: "attemptBoth" });
-              if (c && c.data) codeText = c.data;
-            }
-            if (codeText) {
-              if (codeText.startsWith("https://riderspecnyc.com")) {
+            const vw = video.videoWidth, vh = video.videoHeight;
+            const size = Math.floor(Math.min(vw, vh) * 0.85);
+            canvas.width = 500; canvas.height = 500;
+            ctx.drawImage(video, Math.floor((vw - size) / 2), Math.floor((vh - size) / 2), size, size, 0, 0, 500, 500);
+            const img = ctx.getImageData(0, 0, 500, 500);
+            const code = window.jsQR(img.data, 500, 500, { inversionAttempts: "attemptBoth" });
+            if (code && code.data) {
+              if (code.data.startsWith("https://riderspecnyc.com")) {
                 hint.textContent = "Verified! Opening...";
                 stopScan();
-                window.location.href = codeText;
+                window.location.href = code.data;
                 return;
               } else {
-                hint.textContent = "Wrong QR (" + codeText.slice(0, 24) + ")";
+                hint.textContent = "Detected: " + code.data.slice(0, 28);
               }
             }
           }
@@ -132,38 +114,10 @@
         };
         requestAnimationFrame(loop);
       } catch (e) {
-        status.textContent = "Camera blocked. Tap 'Snap Photo of Card QR' below or allow Camera in settings.";
-        document.getElementById("fallbackLabel").style.display = "block";
+        status.textContent = "Camera blocked. Allow Camera in browser settings.";
       }
-    };
-
-    document.getElementById("qrFileInput").onchange = async function () {
-      const status = document.getElementById("status");
-      if (!this.files || !this.files[0]) return;
-      status.textContent = "Reading QR...";
-      await loadQR();
-      const img = new Image();
-      img.onload = async () => {
-        const canvas = document.getElementById("canvas");
-        const ctx = canvas.getContext("2d");
-        const scale = Math.min(1, 900 / Math.max(img.width, img.height));
-        canvas.width = Math.floor(img.width * scale);
-        canvas.height = Math.floor(img.height * scale);
-        ctx.filter = "contrast(140%) grayscale(100%)";
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        let codeText = null;
-        if ("BarcodeDetector" in window) {
-          try { const res = await (new BarcodeDetector({ formats: ["qr_code"] })).detect(canvas); if (res.length) codeText = res[0].rawValue; } catch (e) {}
-        }
-        if (!codeText && window.jsQR) {
-          const c = window.jsQR(ctx.getImageData(0, 0, canvas.width, canvas.height).data, canvas.width, canvas.height, { inversionAttempts: "attemptBoth" });
-          if (c && c.data) codeText = c.data;
-        }
-        if (codeText && codeText.startsWith("https://riderspecnyc.com")) window.location.href = codeText;
-        else status.textContent = codeText ? "Wrong QR: " + codeText.slice(0, 30) : "Could not read QR. Try closer without glare.";
-      };
-      img.src = URL.createObjectURL(this.files[0]);
     };
   </script>
 </body>
 </html>
+
