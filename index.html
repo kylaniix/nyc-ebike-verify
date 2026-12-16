@@ -12,92 +12,20 @@
     p { font-size: 13px; color: #475569; line-height: 1.5; margin-bottom: 18px; }
     .btn { display: block; width: 100%; box-sizing: border-box; background: #1d4ed8; color: #ffffff; text-decoration: none; border: none; font-size: 14px; font-weight: 800; padding: 12px 18px; border-radius: 6px; cursor: pointer; margin-bottom: 10px; }
     .btn-secondary { background: #0f172a; }
-    #status { font-size: 12px; font-weight: 700; color: #dc2626; margin: 8px 0 12px; }
-
-    /* Fullscreen Native-Style Scanner Overlay */
-    #scannerOverlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: #000000;
-      z-index: 9999;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-    #video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .reticle {
-      position: relative;
-      width: 240px;
-      height: 240px;
-      z-index: 2;
-      pointer-events: none;
-    }
-    .corner {
-      position: absolute;
-      width: 42px;
-      height: 42px;
-      border-color: #ffffff;
-      border-style: solid;
-    }
+    .btn-fallback { background: #0369a1; display: none; }
+    #status { font-size: 12px; font-weight: 700; color: #dc2626; margin: 8px 0 12px; line-height: 1.4; }
+    #scannerOverlay { display: none; position: fixed; inset: 0; background: #000000; z-index: 9999; flex-direction: column; align-items: center; justify-content: center; }
+    #video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .reticle { position: relative; width: 240px; height: 240px; z-index: 2; pointer-events: none; }
+    .corner { position: absolute; width: 42px; height: 42px; border-color: #ffffff; border-style: solid; }
     .tl { top: 0; left: 0; border-width: 5px 0 0 5px; border-top-left-radius: 22px; }
     .tr { top: 0; right: 0; border-width: 5px 5px 0 0; border-top-right-radius: 22px; }
     .bl { bottom: 0; left: 0; border-width: 0 0 5px 5px; border-bottom-left-radius: 22px; }
     .br { bottom: 0; right: 0; border-width: 0 5px 5px 0; border-bottom-right-radius: 22px; }
-
-    .scan-hint {
-      position: absolute;
-      top: 56px;
-      left: 16px;
-      right: 16px;
-      text-align: center;
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 700;
-      text-shadow: 0 1px 6px rgba(0,0,0,0.8);
-      z-index: 3;
-    }
-    .close-btn {
-      position: absolute;
-      top: 48px;
-      right: 18px;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(15, 23, 42, 0.65);
-      color: #ffffff;
-      font-size: 20px;
-      font-weight: 700;
-      cursor: pointer;
-      z-index: 4;
-    }
-    .torch-btn {
-      position: absolute;
-      bottom: 54px;
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.25);
-      background: rgba(15, 23, 42, 0.65);
-      color: #ffffff;
-      font-size: 22px;
-      cursor: pointer;
-      z-index: 4;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .torch-btn.active {
-      background: #ffffff;
-      color: #0f172a;
-    }
+    .scan-hint { position: absolute; top: 56px; left: 16px; right: 16px; text-align: center; color: #ffffff; font-size: 14px; font-weight: 700; text-shadow: 0 1px 6px rgba(0,0,0,0.8); z-index: 3; }
+    .close-btn { position: absolute; top: 48px; right: 18px; width: 38px; height: 38px; border-radius: 50%; border: none; background: rgba(15, 23, 42, 0.65); color: #ffffff; font-size: 20px; font-weight: 700; cursor: pointer; z-index: 4; }
+    .torch-btn { position: absolute; bottom: 54px; width: 54px; height: 54px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: rgba(15, 23, 42, 0.65); color: #ffffff; font-size: 22px; cursor: pointer; z-index: 4; display: flex; align-items: center; justify-content: center; }
+    .torch-btn.active { background: #ffffff; color: #0f172a; }
   </style>
 </head>
 <body>
@@ -105,40 +33,38 @@
     <div class="kicker">RiderSpec NYC Verification Portal</div>
     <h1>SCAN YOUR WALLET CARD</h1>
     <p>Hold your <strong>RiderSpec NYC</strong> NFC card to the top edge of your phone, or tap below to scan your card's QR code.</p>
-
     <button class="btn" id="scanBtn" onclick="startScanner()">Scan Card QR Code</button>
+    <label class="btn btn-fallback" id="fallbackLabel">
+      Snap Photo of Card QR
+      <input type="file" id="qrFileInput" accept="image/*" capture="environment" style="display:none;" onchange="scanFromPhoto(this)" />
+    </label>
     <div id="status"></div>
-
     <a class="btn btn-secondary" href="YOUR_STRIPE_LINK_HERE" target="_blank" rel="noopener">Order Wallet Card &rarr;</a>
   </div>
 
-  <!-- Fullscreen Scanner Modal -->
   <div id="scannerOverlay">
     <video id="video" playsinline muted autoplay></video>
     <div class="scan-hint" id="overlayHint">Align QR code inside frame</div>
     <button class="close-btn" onclick="stopScanner()" aria-label="Close scanner">&times;</button>
     <div class="reticle">
-      <div class="corner tl"></div>
-      <div class="corner tr"></div>
-      <div class="corner bl"></div>
-      <div class="corner br"></div>
+      <div class="corner tl"></div><div class="corner tr"></div>
+      <div class="corner bl"></div><div class="corner br"></div>
     </div>
     <button class="torch-btn" id="torchBtn" onclick="toggleTorch()" aria-label="Toggle flashlight">&#128294;</button>
   </div>
   <canvas id="canvas" style="display:none;"></canvas>
-
   <script>
     let activeStream = null;
     let scanning = false;
     let torchOn = false;
 
-    function loadJsQR() {
-      return new Promise((resolve, reject) => {
-        if (window.jsQR) return resolve();
+    function ensureJsQR() {
+      return new Promise((resolve) => {
+        if (window.jsQR) return resolve(true);
         const s = document.createElement("script");
-        s.src = "https://cloudflare.com" + "/ajax/libs/jsQR/1.4.0/jsQR.min.js";
-        s.onload = resolve;
-        s.onerror = reject;
+        s.src = ["https://jsdelivr.net", "npm", "jsqr@1.4.0", "dist", "jsQR.min.js"].join("/");
+        s.onload = () => resolve(true);
+        s.onerror = () => resolve(false);
         document.head.appendChild(s);
       });
     }
@@ -150,39 +76,34 @@
       const video = document.getElementById("video");
       const canvas = document.getElementById("canvas");
       const ctx = canvas.getContext("2d", { willReadFrequently: true });
-
       statusEl.textContent = "";
 
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        statusEl.textContent = "Live camera blocked. Tap 'Snap Photo of Card QR' below or allow Camera in browser settings.";
+        document.getElementById("fallbackLabel").style.display = "block";
+        return;
+      }
+
       try {
-        const useNative = ("BarcodeDetector" in window);
-        let detector = null;
-        if (useNative) {
-          detector = new BarcodeDetector({ formats: ["qr_code"] });
-        } else {
-          await loadJsQR();
-        }
-
-        activeStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: "environment" } },
-          audio: false
-        });
-
+        activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
         video.srcObject = activeStream;
         overlay.style.display = "flex";
         await video.play();
         scanning = true;
 
+        const detector = ("BarcodeDetector" in window) ? new BarcodeDetector({ formats: ["qr_code"] }) : null;
+        if (!detector) await ensureJsQR();
+
         async function scanLoop() {
           if (!scanning) return;
           if (video.readyState === video.HAVE_ENOUGH_DATA) {
             let detectedText = null;
-
             if (detector) {
               try {
                 const barcodes = await detector.detect(video);
                 if (barcodes.length > 0) detectedText = barcodes[0].rawValue;
               } catch (e) {}
-            } else if (window.jsQR) {
+            } else if (typeof window.jsQR === "function") {
               canvas.width = video.videoWidth;
               canvas.height = video.videoHeight;
               ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
@@ -190,7 +111,6 @@
               const code = window.jsQR(imgData.data, imgData.width, imgData.height);
               if (code && code.data) detectedText = code.data;
             }
-
             if (detectedText) {
               if (detectedText.startsWith("https://riderspecnyc.com")) {
                 hintEl.textContent = "Card verified! Opening...";
@@ -204,11 +124,45 @@
           }
           requestAnimationFrame(scanLoop);
         }
-
         requestAnimationFrame(scanLoop);
       } catch (err) {
-        statusEl.textContent = "Camera permission blocked. Enable camera access in browser settings.";
+        statusEl.textContent = "Camera access denied. Tap 'Snap Photo of Card QR' below, or tap the address bar icon → Website Settings → Camera → Allow.";
+        document.getElementById("fallbackLabel").style.display = "block";
       }
+    }
+
+    async function scanFromPhoto(input) {
+      const statusEl = document.getElementById("status");
+      if (!input.files || !input.files[0]) return;
+      statusEl.textContent = "Reading QR code...";
+      await ensureJsQR();
+      const img = new Image();
+      img.onload = async () => {
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = img.width;
+        canvas.height = img.height;
+        ctx.drawImage(img, 0, 0);
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        let detectedText = null;
+        if ("BarcodeDetector" in window) {
+          try {
+            const detector = new BarcodeDetector({ formats: ["qr_code"] });
+            const barcodes = await detector.detect(canvas);
+            if (barcodes.length > 0) detectedText = barcodes[0].rawValue;
+          } catch (e) {}
+        }
+        if (!detectedText && typeof window.jsQR === "function") {
+          const code = window.jsQR(imgData.data, imgData.width, imgData.height);
+          if (code && code.data) detectedText = code.data;
+        }
+        if (detectedText && detectedText.startsWith("https://riderspecnyc.com")) {
+          window.location.href = detectedText;
+        } else {
+          statusEl.textContent = "Could not detect a RiderSpec NYC QR code. Try a closer, clearer photo.";
+        }
+      };
+      img.src = URL.createObjectURL(input.files[0]);
     }
 
     function stopScanner() {
