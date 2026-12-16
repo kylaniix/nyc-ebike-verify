@@ -62,7 +62,7 @@
       return new Promise((resolve) => {
         if (window.jsQR) return resolve(true);
         const s = document.createElement("script");
-        s.src = ["https://jsdelivr.net", "npm", "jsqr@1.4.0", "dist", "jsQR.min.js"].join("/");
+        QR.min.js"].join("/");
         s.onload = () => resolve(true);
         s.onerror = () => resolve(false);
         document.head.appendChild(s);
